@@ -1,0 +1,50 @@
+name: Verify book release
+on:
+  workflow_dispatch:
+    inputs:
+      promote_demo:
+        description: Also verify the local demo copy
+        required: false
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: bash practice/06-delivery/ci.sh
+      - run: node practice/06-delivery/verify.cjs
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: shelf
+          path: practice/06-delivery/release/
+          if-no-files-found: error
+          retention-days: 1
+  preview:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: shelf
+          path: practice/06-delivery/release
+      - run: node practice/06-delivery/release.cjs promote preview
+      - if: ${{ inputs.promote_demo }}
+        run: node practice/06-delivery/release.cjs promote demo

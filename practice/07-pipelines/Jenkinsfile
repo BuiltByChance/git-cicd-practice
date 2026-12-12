@@ -1,0 +1,39 @@
+pipeline {
+  agent any
+  options {
+    disableConcurrentBuilds()
+    timeout(time: 10, unit: 'MINUTES')
+  }
+  parameters {
+    booleanParam(name: 'PROMOTE_DEMO', defaultValue: false, description: 'Also verify the local demo copy')
+  }
+  stages {
+    stage('Build and test') {
+      steps {
+        dir('practice/06-delivery') {
+          sh 'bash ci.sh'
+          sh 'node verify.cjs'
+          archiveArtifacts artifacts: 'release/*', fingerprint: true
+          stash name: 'book-page', includes: 'release/*,release.cjs'
+        }
+      }
+    }
+    stage('Preview') {
+      steps {
+        dir('lab-preview') {
+          unstash 'book-page'
+          sh 'node release.cjs promote preview'
+        }
+      }
+    }
+    stage('Local demo') {
+      when { expression { params.PROMOTE_DEMO } }
+      steps {
+        dir('lab-demo') {
+          unstash 'book-page'
+          sh 'node release.cjs promote demo'
+        }
+      }
+    }
+  }
+}

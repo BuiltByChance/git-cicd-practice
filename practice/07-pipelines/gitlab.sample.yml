@@ -1,0 +1,32 @@
+stages: [check, preview, demo]
+
+build_page:
+  stage: check
+  script:
+    - bash practice/06-delivery/ci.sh
+    - node practice/06-delivery/verify.cjs
+  artifacts:
+    name: "shelf-$CI_COMMIT_SHORT_SHA"
+    paths:
+      - practice/06-delivery/release/
+    expire_in: 1 day
+
+preview_page:
+  stage: preview
+  needs:
+    - job: build_page
+      artifacts: true
+  script:
+    - node practice/06-delivery/release.cjs promote preview
+
+demo_page:
+  stage: demo
+  when: manual
+  allow_failure: false
+  needs:
+    - job: build_page
+      artifacts: true
+    - job: preview_page
+      artifacts: false
+  script:
+    - node practice/06-delivery/release.cjs promote demo

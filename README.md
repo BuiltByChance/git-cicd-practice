@@ -2,7 +2,9 @@
 
 在一个临时目录写一句话、保存版本、修改并比较差异。再把一次能通过检查的版本变成可重复交付的文件。
 
-**第一次学**　[从保存文件、运行命令开始](learn/basics/README.md)　·　[第 1 篇　版本控制，到底要记住文件的哪几件事](learn/version-control.md)　·　[全部 28 篇讲解](learn/README.md)
+**第一次学**　[从保存文件、运行命令开始](learn/basics/README.md)　·　[看懂术语和符号](learn/basics/symbols.md)　·　[逐步看](learn/walk.md)　·　[第 1 篇　版本控制，到底要记住文件的哪几件事](learn/version-control.md)　·　[全部 28 篇讲解](learn/README.md)
+
+**短路线**　[保存一次修改，再找回旧内容](learn/README.md)　查出工作文件、已选中的内容、已提交的版本，再把两个分支的改动都保留下来。
 
 用一行书名练习版本、依赖与交付。版次和编号由两个人并行修改，合并后要生成一个页面，并证明发布的正是验过的那一份。
 

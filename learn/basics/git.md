@@ -1,6 +1,8 @@
 # 第一次用 Git，只保存一个文件的两个版本
 
-[← 上一篇](bash.md)　·　[基础目录](README.md)　·　[下一篇 →](config.md)
+[← 上一篇](bash.md)　·　[基础目录](README.md)　·　[查术语与代码符号](symbols.md)　·　[下一篇 →](config.md)
+
+[先猜结果，再一步步核对](../walk.md#walk-git)
 
 这次不需要 GitHub 账号，也不会把文件发到网上。我们只在一个全新的文件夹里保存一句话，改一个词，确认还能读到旧句子。每一步都能在终端里看见结果。
 
@@ -86,4 +88,4 @@ cat title.txt
 
 ---
 
-[← 上一篇](bash.md)　·　[基础目录](README.md)　·　[下一篇 →](config.md)
+[先猜结果，再一步步核对](../walk.md#walk-git)　·　[← 上一篇](bash.md)　·　[基础目录](README.md)　·　[查术语与代码符号](symbols.md)　·　[下一篇 →](config.md)

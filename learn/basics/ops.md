@@ -1,6 +1,8 @@
 # 让程序一直等请求，看懂进程、端口、日志与容器
 
-[← 上一篇](config.md)　·　[基础目录](README.md)　·　[下一篇 →](network.md)
+[← 上一篇](config.md)　·　[基础目录](README.md)　·　[查术语与代码符号](symbols.md)　·　[下一篇 →](network.md)
+
+[先猜结果，再一步步核对](../walk.md#walk-process)
 
 一个网站可以先缩小成很普通的一件事。一个程序在自己的电脑上等着，另一个程序来要一份文件。让它们确实交谈一次，后面看到进程、端口、服务器和日志就都能在这次实验里找到。
 
@@ -87,4 +89,4 @@ index.html 是磁盘文件。刚才服务器停止后，编辑器仍能重新打
 
 ---
 
-[← 上一篇](config.md)　·　[基础目录](README.md)　·　[下一篇 →](network.md)
+[先猜结果，再一步步核对](../walk.md#walk-process)　·　[← 上一篇](config.md)　·　[基础目录](README.md)　·　[查术语与代码符号](symbols.md)　·　[下一篇 →](network.md)

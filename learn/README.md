@@ -1,8 +1,16 @@
 # 版本控制与持续交付 · 从头学
 
-[专题首页](../README.md)　·　[从保存文件开始](basics/README.md)　·　[按词找练习](../practice/index.md)　·　[闭卷自测](../practice/quiz.md)
+[专题首页](../README.md)　·　[从保存文件开始](basics/README.md)　·　[查语法](basics/symbols.md)　·　[逐步看](walk.md)　·　[按词找练习](../practice/index.md)　·　[闭卷自测](../practice/quiz.md)
 
 在一个临时目录写一句话、保存版本、修改并比较差异。再把一次能通过检查的版本变成可重复交付的文件。
+
+## 先完成一件小事　保存一次修改，再找回旧内容
+
+[打开终端、进入目录、读命令、停止服务](basics/terminal.md) → [Bash 引号、变量、管道和参数](basics/bash.md) → [目录、版本与 Git 命令](basics/git.md) → [版本控制系统](version-control.md) → [Git](git.md) → [分支](branches.md)
+
+查出工作文件、已选中的内容、已提交的版本，再把两个分支的改动都保留下来。
+
+## 逐篇学习
 
 第一次读代码，先按 [基础课目录](basics/README.md) 选择要补的写法。每篇开头给出本篇会用到的基础。遇到长程序先跟一组明确输入，看执行到哪一行时结果发生变化。
 
@@ -39,4 +47,4 @@
 
 ---
 
-[专题首页](../README.md)　·　[从保存文件开始](basics/README.md)　·　[按词找练习](../practice/index.md)　·　[闭卷自测](../practice/quiz.md)
+[专题首页](../README.md)　·　[从保存文件开始](basics/README.md)　·　[查语法](basics/symbols.md)　·　[逐步看](walk.md)　·　[按词找练习](../practice/index.md)　·　[闭卷自测](../practice/quiz.md)

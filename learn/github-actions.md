@@ -2,7 +2,7 @@
 
 [专题首页](../README.md)　·　[从头学](README.md)　·　[配套实作](../practice/07-pipelines/README.md)　·　[独立练习](../practice/07-pipelines/README.md#try-c0409)
 
-**第一次读代码**　[基础课](basics/README.md)　·　[配置文件、缩进、环境变量与占位符](basics/config.md)　·　[目录、版本与 Git 命令](basics/git.md)　·　[Bash 引号、变量、管道和参数](basics/bash.md)　·　[Node.js、npm、模块和 import](basics/modules.md)
+**第一次读代码**　[基础课](basics/README.md)　·　[术语和符号](basics/symbols.md)　·　[配置文件、缩进、环境变量与占位符](basics/config.md)　·　[目录、版本与 Git 命令](basics/git.md)　·　[Bash 引号、变量、管道和参数](basics/bash.md)　·　[Node.js、npm、模块和 import](basics/modules.md)
 
 **需要时回看**　[代码托管平台与 GitHub](github.md)　·　[CI/CD 工具链](cicd-toolchain.md)　·　[持续交付](continuous-delivery.md)
 

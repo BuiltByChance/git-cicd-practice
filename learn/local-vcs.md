@@ -2,7 +2,7 @@
 
 [专题首页](../README.md)　·　[从头学](README.md)　·　[配套实作](../practice/01-local/README.md)　·　[独立练习](../practice/01-local/README.md#try-c0702)
 
-**第一次读代码**　[基础课](basics/README.md)　·　[目录、版本与 Git 命令](basics/git.md)　·　[Bash 引号、变量、管道和参数](basics/bash.md)　·　[Python 变量、缩进、列表、字典和循环](basics/python.md)　·　[保存、修改和重新打开第一个网页](basics/files.md)
+**第一次读代码**　[基础课](basics/README.md)　·　[术语和符号](basics/symbols.md)　·　[目录、版本与 Git 命令](basics/git.md)　·　[Bash 引号、变量、管道和参数](basics/bash.md)　·　[Python 变量、缩进、列表、字典和循环](basics/python.md)　·　[保存、修改和重新打开第一个网页](basics/files.md)
 
 **需要时回看**　[版本控制系统](version-control.md)
 

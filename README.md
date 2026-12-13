@@ -6,9 +6,9 @@
 - **需要搭建流水线**　07 有 Jenkins、GitLab CI/CD 和 GitHub Actions 三种独立写法，保留样例路径即可阅读。所有发布目标都是练习目录。
 - **补齐协作模型**　01 → 02 → 03。用相同的书名在 SCCS、RCS、CVS、SVN 和 BitKeeper 中工作，找出旧版本、提交单位和同步时机的差异。建议在临时 Linux 环境运行。
 
-[下载源码与笔记 ZIP](https://github.com/BuiltByChance/git-cicd-practice/archive/refs/heads/main.zip)　·　[按词查找](practice/index.md)　·　[闭卷自测](practice/quiz.md)　·　[离线阅读](https://github.com/BuiltByChance/git-cicd-practice/raw/refs/heads/main/workshop.html)　·　[18 个专题总目录](https://github.com/BuiltByChance/web-protocols-review/blob/main/WORKSHOPS.md)
+[下载源码与笔记 ZIP](https://github.com/BuiltByChance/git-cicd-practice/archive/refs/heads/main.zip)　·　[首次运行指南](https://github.com/BuiltByChance/web-protocols-review/blob/main/GETTING_STARTED.md)　·　[按词查找](practice/index.md)　·　[闭卷自测](practice/quiz.md)　·　[离线阅读](https://github.com/BuiltByChance/git-cicd-practice/raw/refs/heads/main/workshop.html)　·　[18 个专题总目录](https://github.com/BuiltByChance/web-protocols-review/blob/main/WORKSHOPS.md)
 
-**7 章 · 28 个条目 · 28 道分项练习与对应解法 · 1 项综合验收**
+**7 章 · 28 个条目 · 28 道分项练习与对应解法 · 1 道改错挑战 · 1 项综合验收**
 
 ## 第一次动手
 
@@ -17,6 +17,12 @@
 `bash merge.sh`
 
 **通过条件**　出现预期冲突，解决后用第二份工作树核对标签，撤销错误改动。
+
+## 改错挑战
+
+**[文件名和大小都没变，发布的还是验过的那一份吗](practice/challenge/README.md)**　按文件清单、SHA-256 和提交号复核整个制品目录，识别同大小替换、漏文件和混入的旧产物。
+
+在 `practice/challenge` 中先运行检查，观察失败再改代码。初始版本故意保留问题。Python 3.13。已验证初始实现触发失败，参考实现通过同一套 6 项检查。
 
 ## 合并一次有冲突的改动，复现依赖并交付同一份制品
 

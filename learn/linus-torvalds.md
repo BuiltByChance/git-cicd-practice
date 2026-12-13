@@ -43,6 +43,25 @@ git rev-list --parents -n 1 HEAD
 
 [《Pro Git》简史原文](https://git-scm.com/book/en/v2/Getting-Started-A-Short-History-of-Git)　·　[Linux 内核补丁协作指南](https://docs.kernel.org/process/submitting-patches.html)
 
+## 换个情况，自己判断
+
+想在断网时体验 Linus Torvalds 发起的版本控制工具怎样保存历史。第一步选什么？
+
+- **A**　必须先发布一个公开的 GitHub 项目才能建立第一条历史
+- **B**　在本机初始化 Git 仓库，分别提交两次改动，比较它们的差异
+- **C**　必须先编译一份 Linux 内核才能调用 git commit
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** Git 是可在本机使用的版本控制工具。它的起源与 Linux 内核协作有关，可以拿自己的小文件练习。
+
+**如果你选了 A**　GitHub 提供托管协作。建立 Git 历史本身不依赖在线平台。
+
+**如果你选了 C**　内核是最初的协作背景，实际用 Git 可以管理任意合适的项目。
+
+</details>
+
 ---
 
 **继续动手**　[从 Linux 内核协作史理解克隆、本地提交与拉取](../practice/03-bitkeeper/README.md)　·　[独立完成一道变式](../practice/03-bitkeeper/README.md#try-c0710)

@@ -102,6 +102,25 @@ git status --short
 
 [切换分支](https://git-scm.com/docs/git-switch)　·　[合并与冲突](https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging)　·　[读取冲突中的原始版本](https://git-scm.com/book/en/v2/Git-Tools-Advanced-Merging)
 
+## 换个情况，自己判断
+
+两条 Git 分支都改了同一行。合并时一个加了版次，一个加了编号。要让最终文件同时保留两项，接下来怎样做？
+
+- **A**　永远只选当前分支的那一行就能保留双方内容
+- **B**　编辑冲突处形成期望的一行，去掉标记，核对并暂存后完成合并
+- **C**　只要提交冲突标记，Git 就会在发布时自动把两行改正确
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** Git 无法自动决定这处内容的业务含义。人工确定最终文字后再记录解决结果并验证。
+
+**如果你选了 A**　当前分支只做了自己那一部分，另一边添加的内容可能因此丢失。
+
+**如果你选了 C**　标记是给人看的分歧提示。直接保留它们会让读者也看到这些标记。
+
+</details>
+
 ---
 
 **继续动手**　[解决一次 Git 同行冲突，再由独立克隆验收](../practice/04-git/README.md)　·　[独立完成一道变式](../practice/04-git/README.md#try-c0712)

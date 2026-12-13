@@ -62,6 +62,25 @@ cat second.txt
 
 [GNU CSSC 项目](https://www.gnu.org/software/cssc/)　·　[Oracle 的 SCCS get](https://docs.oracle.com/cd/E26505_01/html/816-5165/sccs-get-1.html)
 
+## 换个情况，自己判断
+
+SCCS 中最新修订为 1.1，已经 get -e 并改完工作文件，尚未 delta。此时为什么按历史仍读到旧标题？
+
+- **A**　编辑登记只说明正在修改，还要将变动交回形成新修订
+- **B**　需要手工直接改写 SCCS/s.title.txt 的内部文字
+- **C**　get -e 已经把将来所有编辑自动登记为 1.2
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 A。** 保存工作文件与在历史中登记新版本是不同步骤。完成 delta 后再查新 SID。
+
+**如果你选了 B**　历史文件有自己的存档格式，应让 SCCS 命令记录修订，避免破坏存档。
+
+**如果你选了 C**　取出编辑时还不知道你会写什么，不能代替随后记录变化。
+
+</details>
+
 ---
 
 **继续动手**　[改一行书名，再找回改动前的原文](../practice/01-local/README.md)　·　[独立完成一道变式](../practice/01-local/README.md#try-c0703)

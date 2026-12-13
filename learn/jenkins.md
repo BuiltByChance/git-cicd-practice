@@ -73,6 +73,25 @@ dir('lab-preview') {
 
 [声明式语法](https://www.jenkins.io/doc/book/pipeline/syntax/)　·　[stash 与 unstash](https://www.jenkins.io/doc/pipeline/steps/workflow-basic-steps/)　·　[文件归档](https://www.jenkins.io/doc/pipeline/steps/core/)
 
+## 换个情况，自己判断
+
+自己的终端能执行 node --version，Jenkins 任务却在 sh 步骤报找不到 node。首先检查哪里？
+
+- **A**　只在本机再打开一个新终端验证版本
+- **B**　任务所在节点的 Node 与命令路径
+- **C**　把 stage 的显示名称从 Tools 改成 node
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** 流水线命令在分配到的执行环境里运行，那里能看到的软件和本机可能不同。
+
+**如果你选了 A**　这只能重复验证本机环境。需要直接确认该次任务分配到的节点。
+
+**如果你选了 C**　阶段名帮助阅读日志，不能在节点上安装程序。
+
+</details>
+
 ---
 
 **继续动手**　[在 Jenkins、GitLab CI/CD 和 GitHub Actions 里传同一份制品](../practice/07-pipelines/README.md)　·　[独立完成一道变式](../practice/07-pipelines/README.md#try-c0407)

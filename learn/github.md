@@ -72,6 +72,25 @@ git diff origin/main...origin/fix/title -- title.txt
 
 [GitHub 第一个仓库与 PR](https://docs.github.com/en/get-started/start-your-journey/hello-world)　·　[创建拉取请求](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request)　·　[Git fetch](https://git-scm.com/docs/git-fetch)
 
+## 换个情况，自己判断
+
+已把新提交推到 GitHub 的 feature 分支。同伴打开仓库默认的 main，看到的仍是旧版。先怎么核对？
+
+- **A**　让同伴切到 feature 或打开对应的拉取请求，比较提交标识
+- **B**　重新保存本地文件，网页里的 main 就会自动更新
+- **C**　必须删除 main 才能让同伴读到 feature 的内容
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 A。** 推送会更新指定的远程分支。两条分支可以停在不同提交，合入后 main 才会包含这项修改。
+
+**如果你选了 B**　本地保存还没有产生任何远程分支变化。
+
+**如果你选了 C**　仓库可以同时保留多个分支。选择对应分支就能查看，无需改动默认分支。
+
+</details>
+
 ---
 
 **继续动手**　[解决一次 Git 同行冲突，再由独立克隆验收](../practice/04-git/README.md)　·　[独立完成一道变式](../practice/04-git/README.md#try-c0713)

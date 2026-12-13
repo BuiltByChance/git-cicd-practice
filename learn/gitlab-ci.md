@@ -75,6 +75,25 @@ demo_page:
 
 [CI Lint](https://docs.gitlab.com/ci/yaml/lint/)　·　[配置语法](https://docs.gitlab.com/ci/yaml/)　·　[任务制品](https://docs.gitlab.com/ci/jobs/job_artifacts/)　·　[手工控制任务](https://docs.gitlab.com/ci/jobs/job_control/)
 
+## 换个情况，自己判断
+
+GitLab 的 demo&#95;page 要等 preview&#95;page 成功，但交付的文件必须来自 build&#95;page。怎样表达这两个不同需求？
+
+- **A**　只保存依赖缓存，把它当作经过检查的页面制品
+- **B**　用 needs 声明两项依赖，只从 build&#95;page 获取产物
+- **C**　只在任务名字里加上 after&#95;preview，就会自动建立依赖并取回文件
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** 等待哪个任务完成和下载哪份文件可以分别配置。让 preview&#95;page 负责验收，build&#95;page 提供已经生成的原件。
+
+**如果你选了 A**　缓存主要用来加快重复工作。明确的构建产物才适合传递本次待交付的页面。
+
+**如果你选了 C**　任务名是一种标识。先后关系与文件获取还需要配置实际规则。
+
+</details>
+
 ---
 
 **继续动手**　[在 Jenkins、GitLab CI/CD 和 GitHub Actions 里传同一份制品](../practice/07-pipelines/README.md)　·　[独立完成一道变式](../practice/07-pipelines/README.md#try-c0408)

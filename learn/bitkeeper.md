@@ -61,6 +61,25 @@ bk changes -r+
 
 [建立仓库](https://www.bitkeeper.org/man/setup.html)　·　[文件修订](https://www.bitkeeper.org/man/delta.html)　·　[变更集](https://www.bitkeeper.org/man/commit.html)　·　[取得更新](https://www.bitkeeper.org/man/pull.html)
 
+## 换个情况，自己判断
+
+BitKeeper 中两个关联文件各有新的文件修订。要让另一份仓库作为一项完整工作取得它们，本课还要做什么？
+
+- **A**　只在接收方修改目录名字就会出现新的变更集
+- **B**　只保存工作文件，另一份独立克隆会自动读到它们
+- **C**　用 bk commit 记录变更集再同步
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 C。** 文件修订描述单个文件怎样变化。ChangeSet 组织一次工作的相关修订，仓库之间再交换这项工作。
+
+**如果你选了 A**　生成变更集需要在有修订的仓库执行对应记录动作，目录名没有这样的含义。
+
+**如果你选了 B**　两个克隆有自己的历史与文件，普通保存不会在它们之间传递。
+
+</details>
+
 ---
 
 **继续动手**　[从 Linux 内核协作史理解克隆、本地提交与拉取](../practice/03-bitkeeper/README.md)　·　[独立完成一道变式](../practice/03-bitkeeper/README.md#try-c0709)

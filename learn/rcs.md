@@ -57,6 +57,25 @@ cat second.txt
 
 [ci 手册](https://manpages.debian.org/bookworm/rcs/ci.1.en.html)　·　[co 手册](https://manpages.debian.org/bookworm/rcs/co.1.en.html)
 
+## 换个情况，自己判断
+
+RCS 严格锁练习里，用 co 取出只读副本后准备修订。要按约定编辑并提交，为什么会用 co -l？
+
+- **A**　它能把本机存档自动推送到所有协作者的电脑
+- **B**　带锁签出工作文件，修改后再用 ci 签入新修订
+- **C**　它会直接替你写入下一版的修改说明并结束编辑
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** 严格锁模式下，锁表明谁可以基于该修订交回新内容。应在未改动的练习副本上按次序操作。
+
+**如果你选了 A**　本例使用单份 RCS 存档，取锁与网络分发没有这样的关联。
+
+**如果你选了 C**　签出取得的是开始编辑的条件。新内容和修订说明还需要在签入时交回。
+
+</details>
+
 ---
 
 **继续动手**　[改一行书名，再找回改动前的原文](../practice/01-local/README.md)　·　[独立完成一道变式](../practice/01-local/README.md#try-c0704)

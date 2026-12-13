@@ -84,6 +84,25 @@ preview:
 
 [手动执行](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow)　·　[工作流语法](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)　·　[跨任务保存和传递制品](https://docs.github.com/en/actions/tutorials/store-and-share-data)
 
+## 换个情况，自己判断
+
+GitHub Actions 中 preview 写了 needs: build，却在新任务目录里找不到上个任务生成的 HTML。应怎样传文件？
+
+- **A**　将两个任务的运行系统都写成 ubuntu-latest 就能共用目录
+- **B**　用 upload-artifact 保留成品，预览任务下载同名制品并核对
+- **C**　把第二个任务显示名称也改成 build 就会继承所有文件
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** needs 建立任务的先后依赖。独立托管执行环境通常没有共享工作目录，需要明确传递文件。
+
+**如果你选了 A**　相同系统标签只规定环境类型，不保证拿到同一台机器和上一份目录。
+
+**如果你选了 C**　显示名称不决定文件如何存取。需要按制品名称及目标路径完成下载。
+
+</details>
+
 ---
 
 **继续动手**　[在 Jenkins、GitLab CI/CD 和 GitHub Actions 里传同一份制品](../practice/07-pipelines/README.md)　·　[独立完成一道变式](../practice/07-pipelines/README.md#try-c0409)

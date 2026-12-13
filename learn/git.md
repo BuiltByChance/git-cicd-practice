@@ -115,6 +115,25 @@ cat title.txt
 
 [查看差异](https://git-scm.com/docs/git-diff)　·　[读取不同版本](https://git-scm.com/docs/gitrevisions)　·　[取消暂存](https://git-scm.com/docs/git-restore)　·　[保留历史的撤销](https://git-scm.com/docs/git-revert)
 
+## 换个情况，自己判断
+
+文件内容为乙时执行 git add，随后改成丙并保存。直接执行普通 git commit，没有再 add 也没有用 -a。提交和工作文件各是什么？
+
+- **A**　提交和工作文件都自动变为丙
+- **B**　提交保存乙，工作文件仍是丙
+- **C**　提交是乙，工作文件也会被强制还原到乙
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** add 把当时的文件内容送入暂存区。之后的普通提交取已暂存内容，工作区较新的变化还保留着。
+
+**如果你选了 A**　保存到磁盘只更新工作区。要把丙也交进这次提交，需要再次暂存。
+
+**如果你选了 C**　提交不会为了消除差异就覆盖未暂存的编辑，之后仍能查看乙和丙之间的差别。
+
+</details>
+
 ---
 
 **继续动手**　[解决一次 Git 同行冲突，再由独立克隆验收](../practice/04-git/README.md)　·　[独立完成一道变式](../practice/04-git/README.md#try-c0711)

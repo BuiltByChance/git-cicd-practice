@@ -97,6 +97,25 @@ cat author/title.txt
 
 [Subversion 基本工作循环](https://svnbook.red-bean.com/en/1.8/svn.tour.cycle.html)　·　[导入项目](https://svnbook.red-bean.com/en/1.8/svn.tour.importing.html)
 
+## 换个情况，自己判断
+
+SVN 把修改过的 title.txt 和 status.txt 放进同一次成功提交。这次操作在仓库里形成几个新的全局修订号？
+
+- **A**　2 个，每个改动文件新建一个全局编号
+- **B**　1 个，两份文件一起进入一个仓库修订
+- **C**　0 个，要等同伴更新副本才会产生编号
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** 一次成功提交按整体形成一个新的仓库修订，两个相关变动共同出现。
+
+**如果你选了 A**　文件数不决定全局修订增长次数。本题只有一次仓库提交。
+
+**如果你选了 C**　同伴何时更新只影响其工作目录。仓库提交成功时就有了新修订。
+
+</details>
+
 ---
 
 **继续动手**　[让作者和校对通过同一个中央仓库交换改动](../practice/02-central/README.md)　·　[独立完成一道变式](../practice/02-central/README.md#try-c0707)

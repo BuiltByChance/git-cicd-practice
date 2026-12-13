@@ -1,6 +1,6 @@
 # 07　在 Jenkins、GitLab CI/CD 和 GitHub Actions 里传同一份制品
 
-[← 上一章](../06-delivery/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-07)
+[← 上一章](../06-delivery/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-07)
 
 **验收目标**　能从空配置安排检查与发布顺序，解释跨工作区怎样取回同一份文件，判断为什么任务跳过、阻塞或缺少制品。
 
@@ -28,6 +28,8 @@ node practice/06-delivery/release.cjs promote preview
 把输出的 verified 摘要记作 A。后续预览与演示环节要得到 A。缓存用于加速依赖获取，随时可能失效。制品是指定构建实际产出的文件，必须有明确标识、保存期限和消费任务。不要依靠上次执行遗留的目录。以下三个模板只选一种，在自己的隔离练习项目中启用。运行托管任务前检查权限、额度、仓库可见性和执行器规则。
 
 <a id="learn-c0407"></a>
+
+**先读懂这一步**　[Jenkins](../../learn/jenkins.md)
 
 <details>
 <summary>先修回顾与原始资料 · Jenkins</summary>
@@ -92,6 +94,8 @@ pipeline {
 
 <a id="learn-c0408"></a>
 
+**先读懂这一步**　[GitLab CI/CD](../../learn/gitlab-ci.md)
+
 <details>
 <summary>先修回顾与原始资料 · GitLab CI/CD</summary>
 
@@ -153,6 +157,8 @@ gitlab-ci-local --file practice/07-pipelines/gitlab.sample.yml --shell-isolation
 实测三个任务均为 PASS。它验证了脚本、路径和制品传递。GitLab 服务端的分支规则、真实 runner 权限、阻塞状态和审批记录仍须在自己的实例核对。
 
 <a id="learn-c0409"></a>
+
+**先读懂这一步**　[GitHub Actions](../../learn/github-actions.md)
 
 <details>
 <summary>先修回顾与原始资料 · GitHub Actions</summary>
@@ -283,4 +289,4 @@ needs 只决定执行依赖。核对 upload 与 download 的制品名、相对�
 
 ---
 
-[← 上一章](../06-delivery/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-07)
+[← 上一章](../06-delivery/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-07)

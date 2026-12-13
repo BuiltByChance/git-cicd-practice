@@ -1,6 +1,6 @@
 # 02　让作者和校对通过同一个中央仓库交换改动
 
-[← 上一章](../01-local/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-02)　·　[下一章 →](../03-bitkeeper/README.md)
+[← 上一章](../01-local/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-02)　·　[下一章 →](../03-bitkeeper/README.md)
 
 **验收目标**　能导入项目、签出两份副本、提交、更新、恢复旧版，解释文件修订与仓库修订的区别。
 
@@ -15,6 +15,8 @@
 </details>
 
 <a id="learn-c0705"></a><a id="learn-c0706"></a>
+
+**先读懂这一步**　[集中式版本控制](../../learn/centralized-vcs.md)　·　[CVS](../../learn/cvs.md)
 
 <details>
 <summary>先修回顾与原始资料 · 集中式版本控制 / CVS</summary>
@@ -76,6 +78,8 @@ printf 'CVS author -> repository -> reader OK\n'
 在 CVS 的 Lab 目录进入 `reader`，执行 `cvs -f log title.txt` 看一次导入产生的供应方分支和后续提交。不同文件可以有不同的修订号。如果想为跨文件的验收结果起名字，应从已核对的一组文件打标签。可查 [GNU CVS 手册](https://www.gnu.org/software/trans-coord/manual/cvs/html_node/index.html) 或 `info cvs`。
 
 <a id="learn-c0707"></a>
+
+**先读懂这一步**　[Apache Subversion](../../learn/subversion.md)
 
 <details>
 <summary>先修回顾与原始资料 · Apache Subversion</summary>
@@ -199,4 +203,4 @@ cat author/title.txt
 
 ---
 
-[← 上一章](../01-local/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-02)　·　[下一章 →](../03-bitkeeper/README.md)
+[← 上一章](../01-local/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-02)　·　[下一章 →](../03-bitkeeper/README.md)

@@ -1,6 +1,6 @@
 # 04　解决一次 Git 同行冲突，再由独立克隆验收
 
-[← 上一章](../03-bitkeeper/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-04)　·　[下一章 →](../05-deps/README.md)
+[← 上一章](../03-bitkeeper/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-04)　·　[下一章 →](../05-deps/README.md)
 
 **验收目标**　能从空库提交、分支、解决冲突、推送标签，用第二份仓库验证结果，并为已共享的错误追加撤销提交。
 
@@ -14,6 +14,8 @@
 </details>
 
 <a id="learn-c0711"></a><a id="learn-c0712"></a>
+
+**先读懂这一步**　[Git](../../learn/git.md)　·　[分支](../../learn/branches.md)
 
 <details>
 <summary>先修回顾与原始资料 · Git / 分支</summary>
@@ -126,6 +128,8 @@ echo "conflict resolved, tag verified, bad edit reverted"
 
 <a id="learn-c0713"></a>
 
+**先读懂这一步**　[代码托管平台与 GitHub](../../learn/github.md)
+
 <details>
 <summary>先修回顾与原始资料 · 代码托管平台与 GitHub</summary>
 
@@ -201,4 +205,4 @@ git switch -c fix/catalog-title
 
 ---
 
-[← 上一章](../03-bitkeeper/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-04)　·　[下一章 →](../05-deps/README.md)
+[← 上一章](../03-bitkeeper/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-04)　·　[下一章 →](../05-deps/README.md)

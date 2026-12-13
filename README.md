@@ -1,5 +1,9 @@
 # 版本控制与持续交付实战笔记
 
+在一个临时目录写一句话、保存版本、修改并比较差异。再把一次能通过检查的版本变成可重复交付的文件。
+
+**第一次学**　[从保存文件、运行命令开始](learn/basics/README.md)　·　[第 1 篇　版本控制，到底要记住文件的哪几件事](learn/version-control.md)　·　[全部 28 篇讲解](learn/README.md)
+
 用一行书名练习版本、依赖与交付。版次和编号由两个人并行修改，合并后要生成一个页面，并证明发布的正是验过的那一份。
 
 - **先掌握日常工作**　04 → 05 → 06。用 Bash、Git、Node.js 和 npm 完成，不需要托管账户。每步都可以故意制造一次失败。
@@ -9,6 +13,38 @@
 [下载源码与笔记 ZIP](https://github.com/BuiltByChance/git-cicd-practice/archive/refs/heads/main.zip)　·　[首次运行指南](https://github.com/BuiltByChance/web-protocols-review/blob/main/GETTING_STARTED.md)　·　[按词查找](practice/index.md)　·　[闭卷自测](practice/quiz.md)　·　[离线阅读](https://github.com/BuiltByChance/git-cicd-practice/raw/refs/heads/main/workshop.html)　·　[18 个专题总目录](https://github.com/BuiltByChance/web-protocols-review/blob/main/WORKSHOPS.md)
 
 **7 章 · 28 个条目 · 28 道分项练习与对应解法 · 1 道改错挑战 · 1 项综合验收**
+
+## 按技术从头看
+
+先看讲解中的例子，合上答案自己改一个条件，再到配套实作对照源码。
+
+**01　改一行书名，再找回改动前的原文**
+
+[版本控制系统](learn/version-control.md)　·　[本地版本控制](learn/local-vcs.md)　·　[SCCS](learn/sccs.md)　·　[RCS](learn/rcs.md)
+
+**02　让作者和校对通过同一个中央仓库交换改动**
+
+[集中式版本控制](learn/centralized-vcs.md)　·　[CVS](learn/cvs.md)　·　[Apache Subversion](learn/subversion.md)
+
+**03　从 Linux 内核协作史理解克隆、本地提交与拉取**
+
+[分布式版本控制](learn/distributed-vcs.md)　·　[BitKeeper](learn/bitkeeper.md)　·　[Linus Torvalds](learn/linus-torvalds.md)
+
+**04　解决一次 Git 同行冲突，再由独立克隆验收**
+
+[Git](learn/git.md)　·　[分支](learn/branches.md)　·　[代码托管平台与 GitHub](learn/github.md)
+
+**05　从一行彩色书名追查七个 npm 包**
+
+[依赖管理](learn/dependency-management.md)　·　[第三方库](learn/third-party-library.md)　·　[直接依赖与传递依赖](learn/transitive-dependencies.md)　·　[运行时依赖与开发依赖](learn/production-dev-dependencies.md)　·　[语义化版本与版本范围](learn/semver.md)　·　[锁文件](learn/lockfile.md)
+
+**06　只构建一次，把验过的页面送到两个目录**
+
+[DevOps](learn/devops.md)　·　[筒仓效应](learn/silos.md)　·　[CI/CD 工具链](learn/cicd-toolchain.md)　·　[持续集成](learn/continuous-integration.md)　·　[持续交付](learn/continuous-delivery.md)　·　[持续部署](learn/continuous-deployment.md)
+
+**07　在 Jenkins、GitLab CI/CD 和 GitHub Actions 里传同一份制品**
+
+[Jenkins](learn/jenkins.md)　·　[GitLab CI/CD](learn/gitlab-ci.md)　·　[GitHub Actions](learn/github-actions.md)
 
 ## 第一次动手
 

@@ -1,6 +1,6 @@
 # 版本控制与持续交付 · 自测
 
-[回到专题首页](../README.md)　·　[按词找练习](index.md)
+[从头学](../learn/README.md)　·　[基础语法](../learn/basics/README.md)　·　[回到专题首页](../README.md)　·　[按词找练习](index.md)
 
 先回答，再展开核对。能解释原理后，回到对应小节，改动一个输入或条件，预测并检查结果。
 
@@ -15,7 +15,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[版本控制系统（VCS，Version Control System）](01-local/README.md#learn-c0701)**　VCS 保存文件随时间变化的历史，让人能比较版本、追踪改动并恢复旧内容。记录单元可以是单个文件修订，也可以是项目的一次提交。
+**[版本控制系统（VCS，Version Control System）](../learn/version-control.md)**　VCS 保存文件随时间变化的历史，让人能比较版本、追踪改动并恢复旧内容。记录单元可以是单个文件修订，也可以是项目的一次提交。
 
 某次发布后页面标题出错，先比较两个发布版本的差异，再查引入标题修改的提交，就能确定需要修复的范围。
 
@@ -30,7 +30,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[本地版本控制（Local VCS）](01-local/README.md#learn-c0702)**　本地版本控制把文件的多次修订组织在本机历史库中，使用修订标识取回某一版，适合单人跟踪配置文件或文稿的演变。
+**[本地版本控制（Local VCS）](../learn/local-vcs.md)**　本地版本控制把文件的多次修订组织在本机历史库中，使用修订标识取回某一版，适合单人跟踪配置文件或文稿的演变。
 
 一份配置文件已改过十次，可以按记录取回第五版，与当前文件逐行比较，省去维护十份靠文件名区分的副本。
 
@@ -45,7 +45,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[SCCS（Source Code Control System）](01-local/README.md#learn-c0703)**　SCCS 将单个文件的演变保存在历史文件中，以增量记录修改，用 SID 标识修订。`get` 可取出特定版本，`delta` 可把编辑结果记入历史。
+**[SCCS（Source Code Control System）](../learn/sccs.md)**　SCCS 将单个文件的演变保存在历史文件中，以增量记录修改，用 SID 标识修订。`get` 可取出特定版本，`delta` 可把编辑结果记入历史。
 
 若 `s.notes` 中已有 SID 为 1.2 和 1.3 的修订，可用 `get -r1.2 s.notes` 取出 1.2 版工作文件做对照。
 
@@ -60,7 +60,7 @@ SID 属于具体历史文件。两个文件都出现 1.2，不能据此认定它
 <details>
 <summary>展开核对</summary>
 
-**[RCS（Revision Control System）](01-local/README.md#learn-c0704)**　RCS 以文件为单位保存修订历史，常见归档名以 `,v` 结尾。`co` 检出工作文件，`ci` 签入新修订，严格锁定模式可协调针对同一修订的修改。
+**[RCS（Revision Control System）](../learn/rcs.md)**　RCS 以文件为单位保存修订历史，常见归档名以 `,v` 结尾。`co` 检出工作文件，`ci` 签入新修订，严格锁定模式可协调针对同一修订的修改。
 
 使用严格锁定时，甲执行 `co -l config` 锁定并取出修订，乙仍可读取已有版本，但想基于同一修订签入需要先解决锁的归属。
 
@@ -79,7 +79,7 @@ SID 属于具体历史文件。两个文件都出现 1.2，不能据此认定它
 <details>
 <summary>展开核对</summary>
 
-**[集中式版本控制（CVCS，Centralized VCS）](02-central/README.md#learn-c0705)**　团队共享一个权威版本库，各自在工作副本编辑，通过更新取得其他人的修改，通过提交把自己的更改写入中央历史。CVS 和 Subversion 是常见例子。
+**[集中式版本控制（CVCS，Centralized VCS）](../learn/centralized-vcs.md)**　团队共享一个权威版本库，各自在工作副本编辑，通过更新取得其他人的修改，通过提交把自己的更改写入中央历史。CVS 和 Subversion 是常见例子。
 
 中央服务器暂时不可达时，已有工作副本的开发者可以继续编辑和本地测试。恢复连接后，再同步修改并提交。
 
@@ -94,7 +94,7 @@ SID 属于具体历史文件。两个文件都出现 1.2，不能据此认定它
 <details>
 <summary>展开核对</summary>
 
-**[CVS（Concurrent Versions System）](02-central/README.md#learn-c0706)**　CVS 允许多名开发者分别检出工作副本、并行编辑，再通过更新合并仓库中的修改。它为文件分别维护修订号，可使用标签标出一组发布版本。
+**[CVS（Concurrent Versions System）](../learn/cvs.md)**　CVS 允许多名开发者分别检出工作副本、并行编辑，再通过更新合并仓库中的修改。它为文件分别维护修订号，可使用标签标出一组发布版本。
 
 甲改文档首段并提交，乙改末段后执行 `cvs update`。若两处改动互不重叠，工具通常能把首段合并进乙的副本。
 
@@ -109,7 +109,7 @@ SID 属于具体历史文件。两个文件都出现 1.2，不能据此认定它
 <details>
 <summary>展开核对</summary>
 
-**[Apache Subversion（SVN）](02-central/README.md#learn-c0707)**　SVN 使用集中式版本库，成功提交后整个版本库树形成一个新修订号。一次提交涉及多个文件时，这些改动作为一组被接受或拒绝。
+**[Apache Subversion（SVN）](../learn/subversion.md)**　SVN 使用集中式版本库，成功提交后整个版本库树形成一个新修订号。一次提交涉及多个文件时，这些改动作为一组被接受或拒绝。
 
 在修订 41 的基础上，只改一份说明并成功提交得到修订 42。查看修订 42 的整棵树仍能找到未改动的源文件。
 
@@ -128,7 +128,7 @@ SID 属于具体历史文件。两个文件都出现 1.2，不能据此认定它
 <details>
 <summary>展开核对</summary>
 
-**[分布式版本控制（DVCS，Distributed VCS）](03-bitkeeper/README.md#learn-c0708)**　分布式版本控制允许多个仓库各自形成历史，再通过仓库间同步交换提交。常规完整克隆在本地保留历史，许多操作无需连接远端。
+**[分布式版本控制（DVCS，Distributed VCS）](../learn/distributed-vcs.md)**　分布式版本控制允许多个仓库各自形成历史，再通过仓库间同步交换提交。常规完整克隆在本地保留历史，许多操作无需连接远端。
 
 出差时离线完成三次本地提交、比较差异，联网后再获取同事提交并整合，最后把自己的分支推送到共享仓库。
 
@@ -143,7 +143,7 @@ SID 属于具体历史文件。两个文件都出现 1.2，不能据此认定它
 <details>
 <summary>展开核对</summary>
 
-**[BitKeeper](03-bitkeeper/README.md#learn-c0709)**　BitKeeper 是分布式版本控制工具，以变更集组织修改，支持克隆仓库并通过推拉交换变更。Linux 内核项目从 2002 年开始用它协调开发。
+**[BitKeeper](../learn/bitkeeper.md)**　BitKeeper 是分布式版本控制工具，以变更集组织修改，支持克隆仓库并通过推拉交换变更。Linux 内核项目从 2002 年开始用它协调开发。
 
 开发者在自己的克隆中完成修改并形成变更集，再向协作者推送。接收方可以整合一组相互关联的改动。
 
@@ -158,7 +158,7 @@ SID 属于具体历史文件。两个文件都出现 1.2，不能据此认定它
 <details>
 <summary>展开核对</summary>
 
-**[Linus Torvalds](03-bitkeeper/README.md#learn-c0710)**　Linus Torvalds 是 Linux 的发起者。2005 年 Linux 内核社区与 BitKeeper 的合作发生变化，他发起 Git 开发，希望支撑大型项目快速、分布式的并行协作。
+**[Linus Torvalds](../learn/linus-torvalds.md)**　Linus Torvalds 是 Linux 的发起者。2005 年 Linux 内核社区与 BitKeeper 的合作发生变化，他发起 Git 开发，希望支撑大型项目快速、分布式的并行协作。
 
 多个子系统维护者可以分别维护开发分支，再把一系列提交交给上游整合。这种协作需求有助于理解 Git 为什么重视分支与合并。
 
@@ -177,7 +177,7 @@ SID 属于具体历史文件。两个文件都出现 1.2，不能据此认定它
 <details>
 <summary>展开核对</summary>
 
-**[Git](04-git/README.md#learn-c0711)**　Git 以快照组织历史。工作区是正在编辑的文件，暂存区记录下次普通提交将使用的内容，本地仓库保存提交及其关联对象。
+**[Git](../learn/git.md)**　Git 以快照组织历史。工作区是正在编辑的文件，暂存区记录下次普通提交将使用的内容，本地仓库保存提交及其关联对象。
 
 把标题改成 A 后执行 `git add README.md`，再改成 B 并运行普通的 `git commit`。提交中是 A，工作区仍是 B。
 
@@ -192,7 +192,7 @@ SID 属于具体历史文件。两个文件都出现 1.2，不能据此认定它
 <details>
 <summary>展开核对</summary>
 
-**[分支（Branch）](04-git/README.md#learn-c0712)**　Git 本地分支是指向提交的可移动引用。通常 `HEAD` 指向当前分支，在这个分支上创建提交时，分支前进到新提交。
+**[分支（Branch）](../learn/branches.md)**　Git 本地分支是指向提交的可移动引用。通常 `HEAD` 指向当前分支，在这个分支上创建提交时，分支前进到新提交。
 
 从 `main` 创建并切换到 `draft`，两者起初指向同一个提交。在 `draft` 上提交一次，再看 `git log --oneline --decorate --all`，两个名字已指向不同提交。
 
@@ -207,7 +207,7 @@ SID 属于具体历史文件。两个文件都出现 1.2，不能据此认定它
 <details>
 <summary>展开核对</summary>
 
-**[代码托管平台与 GitHub](04-git/README.md#learn-c0713)**　GitHub 托管 Git 仓库，并围绕分支提供拉取请求（Pull Request）、评审和问题跟踪。团队可以通过拉取请求讨论差异，检查完成后再合并到目标分支。
+**[代码托管平台与 GitHub](../learn/github.md)**　GitHub 托管 Git 仓库，并围绕分支提供拉取请求（Pull Request）、评审和问题跟踪。团队可以通过拉取请求讨论差异，检查完成后再合并到目标分支。
 
 本地提交后，推送主题分支到 GitHub，再从该分支向 `main` 开拉取请求。评审者能看见改动，合并之前主分支仍保持原状。
 
@@ -226,7 +226,7 @@ SID 属于具体历史文件。两个文件都出现 1.2，不能据此认定它
 <details>
 <summary>展开核对</summary>
 
-**[依赖管理（Dependency Management）](05-deps/README.md#learn-c0801)**　依赖管理负责声明项目需要哪些外部组件、允许哪些版本、怎样解析间接依赖并重建安装结果。清单表达需求，包管理器计算实际依赖关系。
+**[依赖管理（Dependency Management）](../learn/dependency-management.md)**　依赖管理负责声明项目需要哪些外部组件、允许哪些版本、怎样解析间接依赖并重建安装结果。清单表达需求，包管理器计算实际依赖关系。
 
 在 npm 项目里用 `package.json` 声明运行时库和测试工具，安装后用 `npm ls --all` 查看依赖树，比较升级前后具体改变了哪些包。
 
@@ -241,7 +241,7 @@ SID 属于具体历史文件。两个文件都出现 1.2，不能据此认定它
 <details>
 <summary>展开核对</summary>
 
-**[第三方库（Third-party Library）](05-deps/README.md#learn-c0802)**　第三方库是由项目之外的维护者提供、供程序调用的可复用代码。一个包可以分发库，也可以只是命令行工具。选用时要核对公开接口、运行环境和维护状况。
+**[第三方库（Third-party Library）](../learn/third-party-library.md)**　第三方库是由项目之外的维护者提供、供程序调用的可复用代码。一个包可以分发库，也可以只是命令行工具。选用时要核对公开接口、运行环境和维护状况。
 
 导出报表时借助 CSV 库处理引号和换行，应用负责准备数据。用含逗号、引号和换行的输入测试输出，验证库的行为符合业务预期。
 
@@ -256,7 +256,7 @@ SID 属于具体历史文件。两个文件都出现 1.2，不能据此认定它
 <details>
 <summary>展开核对</summary>
 
-**[直接依赖与传递依赖（Direct / Transitive Dependencies）](05-deps/README.md#learn-c0803)**　项目自己声明的组件是直接依赖，由这些组件继续引入的包是传递依赖。依赖关系构成有向图，同一个包可能经由多条路径被引入。
+**[直接依赖与传递依赖（Direct / Transitive Dependencies）](../learn/transitive-dependencies.md)**　项目自己声明的组件是直接依赖，由这些组件继续引入的包是传递依赖。依赖关系构成有向图，同一个包可能经由多条路径被引入。
 
 应用只声明 A 和 C，两者都依赖 B。用 `npm explain B` 可追踪 B 的来源。移除 A 后，C 仍可能让 B 留在依赖树中。
 
@@ -271,7 +271,7 @@ SID 属于具体历史文件。两个文件都出现 1.2，不能据此认定它
 <details>
 <summary>展开核对</summary>
 
-**[运行时依赖与开发依赖（dependencies / devDependencies）](05-deps/README.md#learn-c0804)**　在 npm 应用中，运行阶段需要的包通常放入 `dependencies`，仅构建、测试或检查代码时使用的包通常列入 `devDependencies`。
+**[运行时依赖与开发依赖（dependencies / devDependencies）](../learn/production-dev-dependencies.md)**　在 npm 应用中，运行阶段需要的包通常放入 `dependencies`，仅构建、测试或检查代码时使用的包通常列入 `devDependencies`。
 
 Node.js 服务启动时要导入的解析库应随生产部署安装。只用于测试的断言工具可以在构建环境安装，最终运行环境可省略。
 
@@ -286,7 +286,7 @@ Node.js 服务启动时要导入的解析库应随生产部署安装。只用于
 <details>
 <summary>展开核对</summary>
 
-**[语义化版本与版本范围（SemVer）](05-deps/README.md#learn-c0805)**　语义化版本通过主版本、次版本和修订号表达公开接口的兼容性变化。npm 的范围语法进一步规定安装时允许选择哪些版本。
+**[语义化版本与版本范围（SemVer）](../learn/semver.md)**　语义化版本通过主版本、次版本和修订号表达公开接口的兼容性变化。npm 的范围语法进一步规定安装时允许选择哪些版本。
 
 对正式发布版本，`^1.2.3` 允许从 1.2.3 起到 2.0.0 之前的版本，而 `^0.2.3` 的上界是 0.3.0，且不包含上界。
 
@@ -301,7 +301,7 @@ Node.js 服务启动时要导入的解析库应随生产部署安装。只用于
 <details>
 <summary>展开核对</summary>
 
-**[锁文件（Lockfile）](05-deps/README.md#learn-c0806)**　npm 的 `package-lock.json` 记录实际解析出的依赖树，包括直接和间接包的具体版本等信息。将它与清单一起提交，团队就能审阅版本变化并复现安装。
+**[锁文件（Lockfile）](../learn/lockfile.md)**　npm 的 `package-lock.json` 记录实际解析出的依赖树，包括直接和间接包的具体版本等信息。将它与清单一起提交，团队就能审阅版本变化并复现安装。
 
 若清单允许 1.x，锁文件已选 1.3.0，后来发布 1.4.0，符合清单的旧锁仍可让 `npm ci` 按 1.3.0 安装。清单与锁冲突时该命令报错。
 
@@ -320,7 +320,7 @@ Node.js 服务启动时要导入的解析库应随生产部署安装。只用于
 <details>
 <summary>展开核对</summary>
 
-**[DevOps](06-delivery/README.md#learn-c0401)**　开发、运维等角色共同承担交付和运行结果，通过自动化、测量、反馈与协作缩短从修改到验证的时间。
+**[DevOps](../learn/devops.md)**　开发、运维等角色共同承担交付和运行结果，通过自动化、测量、反馈与协作缩短从修改到验证的时间。
 
 上线后查询延迟升高，开发与运维一起用版本标记找出变化，先回滚恢复，再把漏掉的性能场景加入日常检查。
 
@@ -335,7 +335,7 @@ Node.js 服务启动时要导入的解析库应随生产部署安装。只用于
 <details>
 <summary>展开核对</summary>
 
-**[筒仓效应（Silo Effect）](06-delivery/README.md#learn-c0402)**　团队按职能独立优化、信息与责任停留在边界内，容易把问题推迟到移交环节才暴露，增加等待和反复沟通。
+**[筒仓效应（Silo Effect）](../learn/silos.md)**　团队按职能独立优化、信息与责任停留在边界内，容易把问题推迟到移交环节才暴露，增加等待和反复沟通。
 
 开发只交压缩包，运维上线才发现新增配置没有记录。可在合并前共同评审配置、健康指标和回退方法。
 
@@ -350,7 +350,7 @@ Node.js 服务启动时要导入的解析库应随生产部署安装。只用于
 <details>
 <summary>展开核对</summary>
 
-**[CI/CD 工具链](06-delivery/README.md#learn-c0403)**　把版本事件、构建、验证、制品保存和发布串联起来。CI 关注尽早集成，CD 可能指持续交付，也可能指持续部署。
+**[CI/CD 工具链](../learn/cicd-toolchain.md)**　把版本事件、构建、验证、制品保存和发布串联起来。CI 关注尽早集成，CD 可能指持续交付，也可能指持续部署。
 
 同一提交只构建一次，测试环境和生产环境按相同摘要领取产物。流水线记录每个阶段用的版本和检查结果。
 
@@ -365,7 +365,7 @@ Node.js 服务启动时要导入的解析库应随生产部署安装。只用于
 <details>
 <summary>展开核对</summary>
 
-**[持续集成（Continuous Integration / CI）](06-delivery/README.md#learn-c0404)**　频繁合并小批改动，通过自动构建与测试尽早验证改动能否和主线共同工作，快速把失败反馈给提交者。
+**[持续集成（Continuous Integration / CI）](../learn/continuous-integration.md)**　频繁合并小批改动，通过自动构建与测试尽早验证改动能否和主线共同工作，快速把失败反馈给提交者。
 
 改接口字段后触发编译、单元和契约测试，旧客户端解析失败使检查变红，开发者在合并前发现兼容问题。
 
@@ -380,7 +380,7 @@ Node.js 服务启动时要导入的解析库应随生产部署安装。只用于
 <details>
 <summary>展开核对</summary>
 
-**[持续交付（Continuous Delivery）](06-delivery/README.md#learn-c0405)**　自动将通过检查的变更准备到随时可发布的状态。生产上线可以由人工或业务决策触发，发布过程本身应可重复。
+**[持续交付（Continuous Delivery）](../learn/continuous-delivery.md)**　自动将通过检查的变更准备到随时可发布的状态。生产上线可以由人工或业务决策触发，发布过程本身应可重复。
 
 制品已在预发布环境完成验证，值班人员选择低峰时段批准上线，后续部署和验证按同一流程执行。
 
@@ -395,7 +395,7 @@ Node.js 服务启动时要导入的解析库应随生产部署安装。只用于
 <details>
 <summary>展开核对</summary>
 
-**[持续部署（Continuous Deployment）](06-delivery/README.md#learn-c0406)**　每个满足自动化质量门槛的变更都自动进入生产环境，无需逐次等待人工批准。可先灰度，再按指标扩大范围。
+**[持续部署（Continuous Deployment）](../learn/continuous-deployment.md)**　每个满足自动化质量门槛的变更都自动进入生产环境，无需逐次等待人工批准。可先灰度，再按指标扩大范围。
 
 小流量阶段错误率超过阈值，流水线停止推广并恢复旧版。通过后才向剩余用户部署。
 
@@ -414,7 +414,7 @@ Node.js 服务启动时要导入的解析库应随生产部署安装。只用于
 <details>
 <summary>展开核对</summary>
 
-**[Jenkins](07-pipelines/README.md#learn-c0407)**　提供可扩展的自动化任务系统。把流水线放入 Jenkinsfile，按 stage 划分过程，由 agent 提供执行步骤所需的环境。
+**[Jenkins](../learn/jenkins.md)**　提供可扩展的自动化任务系统。把流水线放入 Jenkinsfile，按 stage 划分过程，由 agent 提供执行步骤所需的环境。
 
 构建阶段生成应用包并归档，后续验证阶段领取制品，只有验证通过才允许走到发布阶段。
 
@@ -429,7 +429,7 @@ Node.js 服务启动时要导入的解析库应随生产部署安装。只用于
 <details>
 <summary>展开核对</summary>
 
-**[GitLab CI/CD](07-pipelines/README.md#learn-c0408)**　在 `.gitlab-ci.yml` 描述作业、阶段、条件和依赖。Runner 执行作业，可用 needs 指明前置作业，让独立任务提前开始。
+**[GitLab CI/CD](../learn/gitlab-ci.md)**　在 `.gitlab-ci.yml` 描述作业、阶段、条件和依赖。Runner 执行作业，可用 needs 指明前置作业，让独立任务提前开始。
 
 单元测试和静态检查并行，构建产物用 artifacts 交给集成测试，生产环境可设置手动部署作业。
 
@@ -444,7 +444,7 @@ cache 主要加速依赖复用，可能不存在。正确性依赖的构建结�
 <details>
 <summary>展开核对</summary>
 
-**[GitHub Actions](07-pipelines/README.md#learn-c0409)**　仓库在 `.github/workflows/` 中描述工作流。事件触发运行，job 分配到 runner，每个 job 内有按序执行的步骤。
+**[GitHub Actions](../learn/github-actions.md)**　仓库在 `.github/workflows/` 中描述工作流。事件触发运行，job 分配到 runner，每个 job 内有按序执行的步骤。
 
 拉取请求触发测试，构建 job 用 needs 依赖测试通过，再上传带提交标识的制品。不同 job 的工作目录需要显式衔接。
 

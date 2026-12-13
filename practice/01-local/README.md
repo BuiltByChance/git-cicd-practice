@@ -1,6 +1,6 @@
 # 01　改一行书名，再找回改动前的原文
 
-[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-01)　·　[下一章 →](../02-central/README.md)
+[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-01)　·　[下一章 →](../02-central/README.md)
 
 **验收目标**　能定位历史文件，找出一次改动的说明，在保留最新版本的同时导出旧版本。
 
@@ -15,6 +15,8 @@
 </details>
 
 <a id="learn-c0701"></a><a id="learn-c0702"></a><a id="learn-c0703"></a>
+
+**先读懂这一步**　[版本控制系统](../../learn/version-control.md)　·　[本地版本控制](../../learn/local-vcs.md)　·　[SCCS](../../learn/sccs.md)
 
 <details>
 <summary>先修回顾与原始资料 · 版本控制系统 / 本地版本控制 / SCCS</summary>
@@ -73,6 +75,8 @@ printf 'SCCS 1.1 and 1.2 restored\n'
 3. 最后两条 `test` 比较真实文本。`No id keywords` 的警告说样本里没有可展开的标识关键字，不妨碍这次内容恢复。若出现已有编辑记录，先用 `sccs info` 或检查 `SCCS/p.title.txt` 确认编辑者，避免直接删除锁记录。
 
 <a id="learn-c0704"></a>
+
+**先读懂这一步**　[RCS](../../learn/rcs.md)
 
 <details>
 <summary>先修回顾与原始资料 · RCS</summary>
@@ -200,4 +204,4 @@ co -l 取得编辑权，将 1.1 导出到单独文件并核对后写回，ci -u 
 
 ---
 
-[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-01)　·　[下一章 →](../02-central/README.md)
+[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-01)　·　[下一章 →](../02-central/README.md)

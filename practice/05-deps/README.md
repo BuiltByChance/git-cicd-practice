@@ -1,6 +1,6 @@
 # 05　从一行彩色书名追查七个 npm 包
 
-[← 上一章](../04-git/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-05)　·　[下一章 →](../06-delivery/README.md)
+[← 上一章](../04-git/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-05)　·　[下一章 →](../06-delivery/README.md)
 
 **验收目标**　能读依赖路径、预测版本范围、检查锁文件差异，并在不安装开发工具的情况下启动程序。
 
@@ -18,6 +18,8 @@
 </details>
 
 <a id="learn-c0801"></a><a id="learn-c0802"></a><a id="learn-c0803"></a><a id="learn-c0804"></a>
+
+**先读懂这一步**　[依赖管理](../../learn/dependency-management.md)　·　[第三方库](../../learn/third-party-library.md)　·　[直接依赖与传递依赖](../../learn/transitive-dependencies.md)　·　[运行时依赖与开发依赖](../../learn/production-dev-dependencies.md)
 
 <details>
 <summary>先修回顾与原始资料 · 依赖管理 / 第三方库 / 直接依赖与传递依赖 / 运行时依赖与开发依赖</summary>
@@ -97,6 +99,8 @@ if (require.main === module) console.log(label({title:"Blue Sea, revised", id:17
 直接依赖是本项目清单里声明的包。开发或运行用途是另一个维度。实测 chalk 4.1.2 是直接运行依赖，semver 7.7.4 是直接开发依赖。沿着 chalk → ansi-styles → color-convert → color-name 可以找到最后一个包的来源。即便 npm 把传递依赖提升到了顶层，也不要让业务代码依靠偶然的物理位置。如果业务直接引入 color-name，就要在自己的清单中声明它。
 
 <a id="learn-c0805"></a><a id="learn-c0806"></a>
+
+**先读懂这一步**　[语义化版本与版本范围](../../learn/semver.md)　·　[锁文件](../../learn/lockfile.md)
 
 <details>
 <summary>先修回顾与原始资料 · 语义化版本与版本范围 / 锁文件</summary>
@@ -258,4 +262,4 @@ chalk 位于 dependencies，semver 只被版本测试使用。检查项目的 no
 
 ---
 
-[← 上一章](../04-git/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-05)　·　[下一章 →](../06-delivery/README.md)
+[← 上一章](../04-git/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-05)　·　[下一章 →](../06-delivery/README.md)

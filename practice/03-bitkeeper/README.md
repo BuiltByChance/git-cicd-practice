@@ -1,6 +1,6 @@
 # 03　从 Linux 内核协作史理解克隆、本地提交与拉取
 
-[← 上一章](../02-central/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-03)　·　[下一章 →](../04-git/README.md)
+[← 上一章](../02-central/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-03)　·　[下一章 →](../04-git/README.md)
 
 **验收目标**　能解释两份仓库为什么暂时不同，区分文件修订、变更集和仓库之间的同步。
 
@@ -14,6 +14,8 @@
 </details>
 
 <a id="learn-c0708"></a><a id="learn-c0709"></a><a id="learn-c0710"></a>
+
+**先读懂这一步**　[分布式版本控制](../../learn/distributed-vcs.md)　·　[BitKeeper](../../learn/bitkeeper.md)　·　[Linus Torvalds](../../learn/linus-torvalds.md)
 
 <details>
 <summary>先修回顾与原始资料 · 分布式版本控制 / BitKeeper / Linus Torvalds</summary>
@@ -152,4 +154,4 @@ printf 'BitKeeper local changeset pulled\n'
 
 ---
 
-[← 上一章](../02-central/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-03)　·　[下一章 →](../04-git/README.md)
+[← 上一章](../02-central/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-03)　·　[下一章 →](../04-git/README.md)

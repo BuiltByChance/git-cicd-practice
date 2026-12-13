@@ -1,6 +1,6 @@
 # 06　只构建一次，把验过的页面送到两个目录
 
-[← 上一章](../05-deps/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-06)　·　[下一章 →](../07-pipelines/README.md)
+[← 上一章](../05-deps/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-06)　·　[下一章 →](../07-pipelines/README.md)
 
 **验收目标**　能建立失败即停的流水线，区分持续集成、持续交付与持续部署，证明发布内容与测试内容一致。
 
@@ -17,6 +17,8 @@
 </details>
 
 <a id="learn-c0401"></a><a id="learn-c0402"></a><a id="learn-c0403"></a>
+
+**先读懂这一步**　[DevOps](../../learn/devops.md)　·　[筒仓效应](../../learn/silos.md)　·　[CI/CD 工具链](../../learn/cicd-toolchain.md)
 
 <details>
 <summary>先修回顾与原始资料 · DevOps / 筒仓效应 / CI/CD 工具链</summary>
@@ -42,6 +44,8 @@
 约定每次交付共同记录四件事。开发给出提交号、锁文件和标题断言。构建环节生成可保留的文件及摘要。发布方记录复制到哪里、何时回读、结果与摘要是否一致。值班人员记录实际业务信号和可恢复的上一版。让失败证据能回到提交者，并把事故变成下一次的自动断言。DevOps 实践还包含协作、职责、反馈和持续改进，换一套流水线工具只解决了其中一部分。
 
 <a id="learn-c0404"></a><a id="learn-c0405"></a><a id="learn-c0406"></a>
+
+**先读懂这一步**　[持续集成](../../learn/continuous-integration.md)　·　[持续交付](../../learn/continuous-delivery.md)　·　[持续部署](../../learn/continuous-deployment.md)
 
 <details>
 <summary>先修回顾与原始资料 · 持续集成 / 持续交付 / 持续部署</summary>
@@ -288,4 +292,4 @@ console.log("changed copy rejected, previous page intact");
 
 ---
 
-[← 上一章](../05-deps/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-06)　·　[下一章 →](../07-pipelines/README.md)
+[← 上一章](../05-deps/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-06)　·　[下一章 →](../07-pipelines/README.md)

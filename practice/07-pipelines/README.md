@@ -6,6 +6,15 @@
 
 **部分实测**　Jenkins 2.580.3 真实执行，gitlab-ci-local 4.78.0 隔离运行三个任务，actionlint 1.7.12 静态检查 Actions。未调用托管执行器或生产环境
 
+<details>
+<summary>本章文件 · 3 份</summary>
+
+- [actions.sample.yml](actions.sample.yml)
+- [gitlab.sample.yml](gitlab.sample.yml)
+- [Jenkinsfile](Jenkinsfile)
+
+</details>
+
 ## 先对齐目录和运行条件
 
 本章从仓库根目录操作。需要保留 `practice/05-deps`、`practice/06-delivery`、`practice/07-pipelines`。执行机准备 Linux、Bash、Node.js 24 或 26、npm 11 与可访问的依赖源。先在干净的本地副本执行。
@@ -25,7 +34,7 @@ node practice/06-delivery/release.cjs promote preview
 
 **Jenkins**　提供可扩展的自动化任务系统。把流水线放入 Jenkinsfile，按 stage 划分过程，由 agent 提供执行步骤所需的环境。
 
-[jenkins.io · 1](https://www.jenkins.io/doc/book/pipeline/)　·　[jenkins.io · 2](https://www.jenkins.io/doc/book/pipeline/jenkinsfile/)
+[jenkins.io · 1](https://www.jenkins.io/doc/book/pipeline/)　·　[jenkins.io · 2](https://www.jenkins.io/doc/book/pipeline/jenkinsfile/)　·　[独立练习](#try-c0407)
 
 </details>
 
@@ -88,7 +97,7 @@ pipeline {
 
 **GitLab CI/CD**　在 `.gitlab-ci.yml` 描述作业、阶段、条件和依赖。Runner 执行作业，可用 needs 指明前置作业，让独立任务提前开始。
 
-[docs.gitlab.com · 1](https://docs.gitlab.com/ci/)　·　[docs.gitlab.com · 2](https://docs.gitlab.com/ci/caching/)
+[docs.gitlab.com · 1](https://docs.gitlab.com/ci/)　·　[docs.gitlab.com · 2](https://docs.gitlab.com/ci/caching/)　·　[独立练习](#try-c0408)
 
 </details>
 
@@ -150,7 +159,7 @@ gitlab-ci-local --file practice/07-pipelines/gitlab.sample.yml --shell-isolation
 
 **GitHub Actions**　仓库在 `.github/workflows/` 中描述工作流。事件触发运行，job 分配到 runner，每个 job 内有按序执行的步骤。
 
-[GitHub Docs · 1](https://docs.github.com/en/actions/about-github-actions/understanding-github-actions)　·　[GitHub Docs · 2](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
+[GitHub Docs · 1](https://docs.github.com/en/actions/about-github-actions/understanding-github-actions)　·　[GitHub Docs · 2](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)　·　[独立练习](#try-c0409)
 
 </details>
 
@@ -222,6 +231,55 @@ build 上传名为 shelf 的制品。preview 的 `needs: build` 控制依赖顺�
 1. 在新的副本中改错下载路径，让制品多嵌套一层。预测本应读取 index.html 的任务首先会报什么。列出相对工作目录和取回的文件再修复。
 2. 在检查后、复制前给临时副本加一行。校验失败时，必须找不到这轮新的 ready 日志，旧页面仍可回读。
 3. 提交一段错误的标题规则，观察哪条断言最早发现。恢复后验证 Jenkins 的归档文件、GitLab 的制品或 GitHub 的下载包和预览页一致。写下工具表达同一业务决策的不同方式，以及哪一步真能等待人工复核。
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-c0407"></a>
+
+### Jenkins
+
+在 Jenkins 先不开 PROMOTE_DEMO，再打开它。确认第二轮归档、预览与演示用的是同一页。
+
+<details>
+<summary>核对做法与结果</summary>
+
+第一轮 Local demo 应跳过，第二轮执行。查看 stash、unstash 的相对目录和归档 release/index.html。比较本次日志摘要与三个文件，构建前的布尔参数不能替代预览后的审批。
+
+[回看讲解](#learn-c0407)
+
+</details>
+
+<a id="try-c0408"></a>
+
+### GitLab CI/CD
+
+把 GitLab 的 demo_page 对 build_page 的制品依赖移走，保留对 preview_page 的等待。会发生什么？
+
+<details>
+<summary>核对做法与结果</summary>
+
+在干净的独立工作区，前置任务成功不保证制品存在。preview_page 未重新上传页面。让 demo_page 直接 needs 原构建且 artifacts 为 true，再查手动任务和过期策略。
+
+[回看讲解](#learn-c0408)
+
+</details>
+
+<a id="try-c0409"></a>
+
+### GitHub Actions
+
+用 GitHub Actions 模板解释为什么 build 成功后 preview 仍可能找不到 index.html。
+
+<details>
+<summary>核对做法与结果</summary>
+
+needs 只决定执行依赖。核对 upload 与 download 的制品名、相对目录、保留期及脚本检出。手动触发需默认分支上的工作流，布尔输入决定最后一项，静态检查还不能证明真实执行环境。
+
+[回看讲解](#learn-c0409)
+
+</details>
 
 ---
 

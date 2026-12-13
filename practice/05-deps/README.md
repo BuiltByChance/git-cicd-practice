@@ -6,6 +6,17 @@
 
 **实测**　Node.js 26.15.0、npm 11.20.0。在干净目录完成安装、两项测试、去掉开发依赖运行、锁文件不匹配后重装
 
+<details>
+<summary>本章文件 · 5 份</summary>
+
+- [.gitignore](.gitignore)
+- [label.cjs](label.cjs)
+- [label.test.cjs](label.test.cjs)
+- [package-lock.json](package-lock.json)
+- [package.json](package.json)
+
+</details>
+
 <a id="learn-c0801"></a><a id="learn-c0802"></a><a id="learn-c0803"></a><a id="learn-c0804"></a>
 
 <details>
@@ -13,19 +24,19 @@
 
 **依赖管理（Dependency Management）**　依赖管理负责声明项目需要哪些外部组件、允许哪些版本、怎样解析间接依赖并重建安装结果。清单表达需求，包管理器计算实际依赖关系。
 
-[maven.apache.org](https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html)　·　[docs.npmjs.com](https://docs.npmjs.com/cli/v11/commands/npm-ls/)
+[maven.apache.org](https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html)　·　[docs.npmjs.com](https://docs.npmjs.com/cli/v11/commands/npm-ls/)　·　[独立练习](#try-c0801)
 
 **第三方库（Third-party Library）**　第三方库是由项目之外的维护者提供、供程序调用的可复用代码。一个包可以分发库，也可以只是命令行工具。选用时要核对公开接口、运行环境和维护状况。
 
-[docs.npmjs.com](https://docs.npmjs.com/about-packages-and-modules/)　·　[GitHub Docs](https://docs.github.com/en/code-security/concepts/supply-chain-security/dependency-graph)
+[docs.npmjs.com](https://docs.npmjs.com/about-packages-and-modules/)　·　[GitHub Docs](https://docs.github.com/en/code-security/concepts/supply-chain-security/dependency-graph)　·　[独立练习](#try-c0802)
 
 **直接依赖与传递依赖（Direct / Transitive Dependencies）**　项目自己声明的组件是直接依赖，由这些组件继续引入的包是传递依赖。依赖关系构成有向图，同一个包可能经由多条路径被引入。
 
-[GitHub Docs](https://docs.github.com/en/code-security/concepts/supply-chain-security/dependency-graph)　·　[docs.npmjs.com](https://docs.npmjs.com/cli/v11/commands/npm-explain/)
+[GitHub Docs](https://docs.github.com/en/code-security/concepts/supply-chain-security/dependency-graph)　·　[docs.npmjs.com](https://docs.npmjs.com/cli/v11/commands/npm-explain/)　·　[独立练习](#try-c0803)
 
 **运行时依赖与开发依赖（dependencies / devDependencies）**　在 npm 应用中，运行阶段需要的包通常放入 `dependencies`，仅构建、测试或检查代码时使用的包通常列入 `devDependencies`。
 
-[docs.npmjs.com · 1](https://docs.npmjs.com/specifying-dependencies-and-devdependencies-in-a-package-json-file/)　·　[docs.npmjs.com · 2](https://docs.npmjs.com/cli/v11/commands/npm-ci/)
+[docs.npmjs.com · 1](https://docs.npmjs.com/specifying-dependencies-and-devdependencies-in-a-package-json-file/)　·　[docs.npmjs.com · 2](https://docs.npmjs.com/cli/v11/commands/npm-ci/)　·　[独立练习](#try-c0804)
 
 </details>
 
@@ -92,11 +103,11 @@ if (require.main === module) console.log(label({title:"Blue Sea, revised", id:17
 
 **语义化版本与版本范围（SemVer）**　语义化版本通过主版本、次版本和修订号表达公开接口的兼容性变化。npm 的范围语法进一步规定安装时允许选择哪些版本。
 
-[semver.org](https://semver.org/lang/zh-CN/)　·　[npm/node-semver](https://github.com/npm/node-semver)
+[semver.org](https://semver.org/lang/zh-CN/)　·　[npm/node-semver](https://github.com/npm/node-semver)　·　[独立练习](#try-c0805)
 
 **锁文件（Lockfile）**　npm 的 `package-lock.json` 记录实际解析出的依赖树，包括直接和间接包的具体版本等信息。将它与清单一起提交，团队就能审阅版本变化并复现安装。
 
-[docs.npmjs.com · 1](https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json/)　·　[docs.npmjs.com · 2](https://docs.npmjs.com/cli/v11/commands/npm-ci/)
+[docs.npmjs.com · 1](https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json/)　·　[docs.npmjs.com · 2](https://docs.npmjs.com/cli/v11/commands/npm-ci/)　·　[独立练习](#try-c0806)
 
 </details>
 
@@ -150,6 +161,100 @@ node -p "require('node:fs').existsSync('node_modules/semver')"
 **故意让清单失配**　在副本里只把 `"semver": "~7.7.3"` 改为 `"semver": "7.7.3"`，保留锁文件里原来的 7.7.4。再运行 `npm ci --ignore-scripts --no-audit --no-fund`。实测 npm 报 EUSAGE，指出已锁定 7.7.4 不满足 7.7.3。若只看到 ENOTCACHED，先检查仓库连接或本地元数据缓存，不能把下载失败当成锁冲突。恢复 `~7.7.3` 后重新 ci 并测试。若升级是有意的，在开发分支用 npm install 更新锁定结果，审查两份清单的差异，提交后在空目录重复 ci。
 
 **独立改写**　让 label 拒绝空白字符串、零、负数、小数编号，再加入编号为 1 的成功用例。测试颜色时分别在有色和无色环境执行，不要依赖终端恰好有某种配置。目标是完整安装时所有测试通过，省略开发依赖时仍可运行。
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-c0801"></a>
+
+### 依赖管理（Dependency Management）
+
+在新目录从依赖清单与锁文件恢复本项目。写下另外三项复现实验还依赖的条件。
+
+<details>
+<summary>核对做法与结果</summary>
+
+核对 Node 和 npm 版本、依赖源可用性及影响解析与脚本的选项。运行 npm ci、npm test、npm start。用 npm ls 留下实际版本证据，不能只比清单内容。
+
+[回看讲解](#learn-c0801)
+
+</details>
+
+<a id="try-c0802"></a>
+
+### 第三方库（Third-party Library）
+
+给 chalk 写一个替换方案。去掉颜色后哪些行为必须保持不变？
+
+<details>
+<summary>核对做法与结果</summary>
+
+调用边界集中在 label，明确标题去空格、编号格式和无效输入错误。用无色环境与原库分别跑断言。核对候选库的模块格式、维护状态、许可与依赖数量再作选择。
+
+[回看讲解](#learn-c0802)
+
+</details>
+
+<a id="try-c0803"></a>
+
+### 直接依赖与传递依赖（Direct / Transitive Dependencies）
+
+从 color-name 倒推到根清单，写出每一层。若业务开始直接调用它，清单要怎么变？
+
+<details>
+<summary>核对做法与结果</summary>
+
+npm explain 会得到 color-name ← color-convert ← ansi-styles ← chalk ← 本项目。业务直接导入时要自行声明并更新锁。顶层恰好能找到包不构成稳定接口。
+
+[回看讲解](#learn-c0803)
+
+</details>
+
+<a id="try-c0804"></a>
+
+### 运行时依赖与开发依赖（dependencies / devDependencies）
+
+执行省略开发依赖的干净安装，为什么 label 应能运行而测试缺少工具？
+
+<details>
+<summary>核对做法与结果</summary>
+
+chalk 位于 dependencies，semver 只被版本测试使用。检查项目的 node_modules/semver 已不存在，再运行 npm start。最后恢复完整 ci 并执行测试。不要用开发机的全局模块代替声明。
+
+[回看讲解](#learn-c0804)
+
+</details>
+
+<a id="try-c0805"></a>
+
+### 语义化版本与版本范围（SemVer）
+
+判断 0.2.9、0.3.0 能否匹配 ^0.2.3，1.3.0 能否匹配 ~1.2.3。再试 1.4.0-beta.1 与 ^1.2.3。
+
+<details>
+<summary>核对做法与结果</summary>
+
+按 npm 的 semver.satisfies 验证，应为真、假、假、假。分别解释首个非零位、波浪号限制次版本和默认预发布规则。SemVer 规范与包管理器的区间语法各管一层。
+
+[回看讲解](#learn-c0805)
+
+</details>
+
+<a id="try-c0806"></a>
+
+### 锁文件（Lockfile）
+
+根清单只改成精确 semver 7.7.3，锁仍是 7.7.4。先让 ci 拒绝，再恢复两者一致。
+
+<details>
+<summary>核对做法与结果</summary>
+
+确认错误指出锁内版本无法满足清单。撤销无意修改后重跑，或在升级分支正常安装并审查锁差异。不要手改 integrity 或在 CI 中忽略冲突。检查测试与运行都通过。
+
+[回看讲解](#learn-c0806)
+
+</details>
 
 ---
 

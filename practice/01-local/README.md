@@ -6,6 +6,14 @@
 
 **实测**　Ubuntu 24.04 普通用户，GNU CSSC 1.4.1 兼容实现与 GNU RCS 5.10.1，各自独立恢复 1.1、1.2 两个修订
 
+<details>
+<summary>本章文件 · 2 份</summary>
+
+- [rcs.sh](rcs.sh)
+- [sccs.sh](sccs.sh)
+
+</details>
+
 <a id="learn-c0701"></a><a id="learn-c0702"></a><a id="learn-c0703"></a>
 
 <details>
@@ -13,15 +21,15 @@
 
 **版本控制系统（VCS，Version Control System）**　VCS 保存文件随时间变化的历史，让人能比较版本、追踪改动并恢复旧内容。记录单元可以是单个文件修订，也可以是项目的一次提交。
 
-[Pro Git](https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control)
+[Pro Git](https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control)　·　[独立练习](#try-c0701)
 
 **本地版本控制（Local VCS）**　本地版本控制把文件的多次修订组织在本机历史库中，使用修订标识取回某一版，适合单人跟踪配置文件或文稿的演变。
 
-[Pro Git](https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control)
+[Pro Git](https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control)　·　[独立练习](#try-c0702)
 
 **SCCS（Source Code Control System）**　SCCS 将单个文件的演变保存在历史文件中，以增量记录修改，用 SID 标识修订。`get` 可取出特定版本，`delta` 可把编辑结果记入历史。
 
-[docs.oracle.com · 1](https://docs.oracle.com/cd/E26505_01/html/816-5165/sccs-get-1.html)　·　[docs.oracle.com · 2](https://docs.oracle.com/cd/E26505_01/html/816-5165/sccs-delta-1.html)
+[docs.oracle.com · 1](https://docs.oracle.com/cd/E26505_01/html/816-5165/sccs-get-1.html)　·　[docs.oracle.com · 2](https://docs.oracle.com/cd/E26505_01/html/816-5165/sccs-delta-1.html)　·　[独立练习](#try-c0703)
 
 </details>
 
@@ -71,7 +79,7 @@ printf 'SCCS 1.1 and 1.2 restored\n'
 
 **RCS（Revision Control System）**　RCS 以文件为单位保存修订历史，常见归档名以 `,v` 结尾。`co` 检出工作文件，`ci` 签入新修订，严格锁定模式可协调针对同一修订的修改。
 
-[gnu.org](https://www.gnu.org/software/rcs/manual/rcs.html)
+[gnu.org](https://www.gnu.org/software/rcs/manual/rcs.html)　·　[独立练习](#try-c0704)
 
 </details>
 
@@ -125,6 +133,70 @@ co -q -p1.3 title.txt
 </details>
 
 再给两个文件各改一次。观察每个文件独立递增的修订号。若发布要求标题和状态始终同时改变，单靠两个文件各自的 1.2 能否证明它们在同一时刻提交？下一章用一个仓库修订号处理这个问题。
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-c0701"></a>
+
+### 版本控制系统（VCS，Version Control System）
+
+把同一书名改两次，交给同学最新文件与历史记录。对方如何独立找回第一版和第二次改动说明？
+
+<details>
+<summary>核对做法与结果</summary>
+
+写明仓库位置、文件标识和版本号。通过日志找到目标修订，导出到另一文件并核对内容。只保存最终文件不能回答演变过程，版本控制也需要独立的备份策略。
+
+[回看讲解](#learn-c0701)
+
+</details>
+
+<a id="try-c0702"></a>
+
+### 本地版本控制（Local VCS）
+
+在两个互不共享的本地目录各维护同名文件的 1.2。只看版本号能证明内容相同吗？
+
+<details>
+<summary>核对做法与结果</summary>
+
+分别导出两个 1.2，比较文本或字节摘要，再对比修订历史和来源。不同本地库可以产生相同编号，必须知道文件与库的身份。模拟工作文件丢失时只从练习历史重建。
+
+[回看讲解](#learn-c0702)
+
+</details>
+
+<a id="try-c0703"></a>
+
+### SCCS（Source Code Control System）
+
+给 SCCS 增加第三版书名，用 prs 显示三次 SID 与说明，单独导出 1.2。
+
+<details>
+<summary>核对做法与结果</summary>
+
+在脚本的临时目录 get -e 后修改，通过 delta -y 记录。用 prs 查说明，再用 get -s -p -r1.2 输出旧文。1.2 包含 revised，第三版和历史文件保持不变。
+
+[回看讲解](#learn-c0703)
+
+</details>
+
+<a id="try-c0704"></a>
+
+### RCS（Revision Control System）
+
+用 RCS 在严格锁模式下让 1.3 与 1.1 内容相同，证明没有丢失 1.2。
+
+<details>
+<summary>核对做法与结果</summary>
+
+co -l 取得编辑权，将 1.1 导出到单独文件并核对后写回，ci -u 新建修订。rlog 应列出三次历史，分别 co -p1.2 和 co -p1.3 验证。
+
+[回看讲解](#learn-c0704)
+
+</details>
 
 ---
 

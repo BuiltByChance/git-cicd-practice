@@ -6,6 +6,16 @@
 
 **实测**　Bash 和 Node.js，校验构建结果、两份落地文件及故意改坏的副本。全程只写本地练习目录
 
+<details>
+<summary>本章文件 · 4 份</summary>
+
+- [.gitignore](.gitignore)
+- [ci.sh](ci.sh)
+- [release.cjs](release.cjs)
+- [verify.cjs](verify.cjs)
+
+</details>
+
 <a id="learn-c0401"></a><a id="learn-c0402"></a><a id="learn-c0403"></a>
 
 <details>
@@ -13,15 +23,15 @@
 
 **DevOps**　开发、运维等角色共同承担交付和运行结果，通过自动化、测量、反馈与协作缩短从修改到验证的时间。
 
-[AWS](https://aws.amazon.com/devops/what-is-devops/)
+[AWS](https://aws.amazon.com/devops/what-is-devops/)　·　[独立练习](#try-c0401)
 
 **筒仓效应（Silo Effect）**　团队按职能独立优化、信息与责任停留在边界内，容易把问题推迟到移交环节才暴露，增加等待和反复沟通。
 
-[AWS](https://aws.amazon.com/devops/what-is-devops/)
+[AWS](https://aws.amazon.com/devops/what-is-devops/)　·　[独立练习](#try-c0402)
 
 **CI/CD 工具链**　把版本事件、构建、验证、制品保存和发布串联起来。CI 关注尽早集成，CD 可能指持续交付，也可能指持续部署。
 
-[docs.gitlab.com](https://docs.gitlab.com/ci/)　·　[AWS](https://aws.amazon.com/devops/continuous-delivery/)
+[docs.gitlab.com](https://docs.gitlab.com/ci/)　·　[AWS](https://aws.amazon.com/devops/continuous-delivery/)　·　[独立练习](#try-c0403)
 
 </details>
 
@@ -38,15 +48,15 @@
 
 **持续集成（Continuous Integration / CI）**　频繁合并小批改动，通过自动构建与测试尽早验证改动能否和主线共同工作，快速把失败反馈给提交者。
 
-[AWS](https://aws.amazon.com/devops/continuous-integration/)
+[AWS](https://aws.amazon.com/devops/continuous-integration/)　·　[独立练习](#try-c0404)
 
 **持续交付（Continuous Delivery）**　自动将通过检查的变更准备到随时可发布的状态。生产上线可以由人工或业务决策触发，发布过程本身应可重复。
 
-[AWS](https://aws.amazon.com/devops/continuous-delivery/)
+[AWS](https://aws.amazon.com/devops/continuous-delivery/)　·　[独立练习](#try-c0405)
 
 **持续部署（Continuous Deployment）**　每个满足自动化质量门槛的变更都自动进入生产环境，无需逐次等待人工批准。可先灰度，再按指标扩大范围。
 
-[AWS](https://aws.amazon.com/devops/continuous-delivery/)　·　[docs.gitlab.com](https://docs.gitlab.com/administration/feature_flags/)
+[AWS](https://aws.amazon.com/devops/continuous-delivery/)　·　[docs.gitlab.com](https://docs.gitlab.com/administration/feature_flags/)　·　[独立练习](#try-c0406)
 
 </details>
 
@@ -181,6 +191,100 @@ console.log("changed copy rejected, previous page intact");
 持续交付要求通过检查的候选版本随时可以发布，生产发布可由人作最终决定。持续部署让符合条件的变更自动进入生产，仍需健康检查、逐步放量和失败停止条件。本例只有本地演示，没有生产目标。上线和用户是否看见某功能也可由功能开关分开控制。参考 [AWS 的交付流程](https://aws.amazon.com/devops/continuous-delivery/)。
 
 **回退练习**　在新的空目录 A 里保留本章的 `release.cjs` 与 `release/`。把 B 版标题改为另一组有效内容并更新业务断言，重新构建。预览 B。模拟 B 的验收失败，把 A 的 release 文件和配套检查逻辑恢复到本章工作副本，直接 promote 回同一个 preview，禁止重新 build。记录 A → B → A 的摘要和页面标题。若同时改变了数据库结构，还应另行验证旧应用能否读取新数据。
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-c0401"></a>
+
+### DevOps
+
+页面已发布却缺编号。把发现、定位、修复与防止再次发生分别落到一次团队协作。
+
+<details>
+<summary>核对做法与结果</summary>
+
+用发布记录关联提交和制品摘要，回读真实目标页面。团队确认回退条件并恢复已验证版本，将编号缺失变成构建断言与发布后检查，约定谁跟进信号和复盘。
+
+[回看讲解](#learn-c0401)
+
+</details>
+
+<a id="try-c0402"></a>
+
+### 筒仓效应（Silo Effect）
+
+开发只记提交号，发布人员只记文件名，值班人员只有一张截图。设计一条大家都能使用的记录。
+
+<details>
+<summary>核对做法与结果</summary>
+
+以构建 ID 关联提交、锁文件、测试、摘要、发布目标和页面回读。挑一次失败沿记录反向定位，任何一个角色都应能找到证据及联系责任人。
+
+[回看讲解](#learn-c0402)
+
+</details>
+
+<a id="try-c0403"></a>
+
+### CI/CD 工具链
+
+把代码仓库、执行器、制品、预览、审批和观察串成一条线。每个边界应传什么？
+
+<details>
+<summary>核对做法与结果</summary>
+
+从不可歧义的提交和锁定依赖开始，生成检查结果和可辨认的制品。后续用同一制品标识、摘要、环境和验收记录，不能把可淘汰的依赖缓存当作发布包。
+
+[回看讲解](#learn-c0403)
+
+</details>
+
+<a id="try-c0404"></a>
+
+### 持续集成（Continuous Integration / CI）
+
+把书名规则故意改坏，确认流水线不会继续把旧页面作为这次的新产物。
+
+<details>
+<summary>核对做法与结果</summary>
+
+先让断言变红，检查 bash 的非零退出和后续任务跳过。使用干净工作区，只在本轮成功时归档。修正后重跑，应出现新的 verified 日志和可核对的制品。
+
+[回看讲解](#learn-c0404)
+
+</details>
+
+<a id="try-c0405"></a>
+
+### 持续交付（Continuous Delivery）
+
+候选版本已通过自动检查，但需业务复核后再决定是否发布。等待期间如何保证测试对象没有改变？
+
+<details>
+<summary>核对做法与结果</summary>
+
+保存不可混淆的制品和本轮摘要，预览同一份文件，记录批准针对哪次构建。批准后取回原件并再次校验。重新打包会产生新的候选版本，需要重新建立证据。
+
+[回看讲解](#learn-c0405)
+
+</details>
+
+<a id="try-c0406"></a>
+
+### 持续部署（Continuous Deployment）
+
+把手动步骤改成自动发布前，列出自动停止、恢复和发布后观察的条件。
+
+<details>
+<summary>核对做法与结果</summary>
+
+先确保功能断言和制品核验通过，再小范围验证真实业务信号。超过阈值立即停止扩大并恢复上一份已知正常版本，回读摘要和指标。自动复制到本地目录仍不能证明生产发布成功。
+
+[回看讲解](#learn-c0406)
+
+</details>
 
 ---
 

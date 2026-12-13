@@ -6,6 +6,13 @@
 
 **实测**　Git 2.43.0，临时裸仓库、两个工作仓库、真实三方合并冲突、双亲提交、标签核对与 revert。GitHub 协作提供操作步骤
 
+<details>
+<summary>本章文件 · 1 份</summary>
+
+- [merge.sh](merge.sh)
+
+</details>
+
 <a id="learn-c0711"></a><a id="learn-c0712"></a>
 
 <details>
@@ -13,11 +20,11 @@
 
 **Git**　Git 以快照组织历史。工作区是正在编辑的文件，暂存区记录下次普通提交将使用的内容，本地仓库保存提交及其关联对象。
 
-[Pro Git · 1](https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F)　·　[Pro Git · 2](https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository)
+[Pro Git · 1](https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F)　·　[Pro Git · 2](https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository)　·　[独立练习](#try-c0711)
 
 **分支（Branch）**　Git 本地分支是指向提交的可移动引用。通常 `HEAD` 指向当前分支，在这个分支上创建提交时，分支前进到新提交。
 
-[Pro Git](https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell)
+[Pro Git](https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell)　·　[独立练习](#try-c0712)
 
 </details>
 
@@ -124,7 +131,7 @@ echo "conflict resolved, tag verified, bad edit reverted"
 
 **代码托管平台与 GitHub**　GitHub 托管 Git 仓库，并围绕分支提供拉取请求（Pull Request）、评审和问题跟踪。团队可以通过拉取请求讨论差异，检查完成后再合并到目标分支。
 
-[GitHub Docs · 1](https://docs.github.com/en/get-started/start-your-journey/what-is-github)　·　[GitHub Docs · 2](https://docs.github.com/en/get-started/using-github/github-flow)
+[GitHub Docs · 1](https://docs.github.com/en/get-started/start-your-journey/what-is-github)　·　[GitHub Docs · 2](https://docs.github.com/en/get-started/using-github/github-flow)　·　[独立练习](#try-c0713)
 
 </details>
 
@@ -142,6 +149,55 @@ git switch -c fix/catalog-title
 改动一个文件，检查 `git diff`，只 add 预期的路径，提交后检查 `git log --oneline origin/main..HEAD`。核对 origin 属于自己的练习库后运行 `git push -u origin fix/catalog-title`。在 GitHub [创建拉取请求](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request)，确认 base 是目标 main，compare 是自己的功能分支。填写旧结果、新结果、冲突时保留了哪些字段、测试和回退方式。Files changed 复核范围，Checks 检查自动化结果。按项目评审与合并规则完成后，重新同步 main，从文件内容和测试验证。若采用 squash，合并后的历史形状会与本题的双亲提交不同。
 
 **验收变式**　把编号移到独立第二行，让两方分别改不同位置。预测会不会冲突，再运行。若这次自动合并成功，应把脚本里「必须发生冲突」的断言改成「没有未解决的路径且两个字段都正确」。自动合并仍可能违反业务约束。
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-c0711"></a>
+
+### Git
+
+在 Git 的同一行先改一次并 add，再改第二次但不 add。直接提交会包含哪一版？
+
+<details>
+<summary>核对做法与结果</summary>
+
+分别运行 git diff 与 git diff --cached，比对工作区和索引。普通 git commit 取索引里的第一次修改，下一次差异还留在工作区。用 git show HEAD:title.txt 读出快照验证。
+
+[回看讲解](#learn-c0711)
+
+</details>
+
+<a id="try-c0712"></a>
+
+### 分支（Branch）
+
+手动停在冲突现场，写出 main、revision、HEAD 与共同祖先之间的关系。合并后怎样验证父提交？
+
+<details>
+<summary>核对做法与结果</summary>
+
+依次检查索引 1、2、3 阶段，人工保留版次和编号。解决后检查暂存差异，提交。`git rev-list --parents -n 1 HEAD` 应列出当前提交和两个父提交，再从新克隆核对文件。
+
+[回看讲解](#learn-c0712)
+
+</details>
+
+<a id="try-c0713"></a>
+
+### 代码托管平台与 GitHub
+
+为自己的练习分支写一份拉取请求说明。评审者不用猜就能定位范围和重现效果。
+
+<details>
+<summary>核对做法与结果</summary>
+
+确认 base、compare 与提交列表，说明冲突前后两项业务要求、测试命令、预期输出和撤销策略。检查 Files changed 与 Checks，区分远端分支已推送、评审通过与实际合并。
+
+[回看讲解](#learn-c0713)
+
+</details>
 
 ---
 

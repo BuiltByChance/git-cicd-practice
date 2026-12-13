@@ -6,6 +6,13 @@
 
 **实测**　BitKeeper 7.3.3 在隔离的 Linux x86-64 环境中实际创建、克隆并拉取一个变更集，全部通过本机路径通信
 
+<details>
+<summary>本章文件 · 1 份</summary>
+
+- [distributed.sh](distributed.sh)
+
+</details>
+
 <a id="learn-c0708"></a><a id="learn-c0709"></a><a id="learn-c0710"></a>
 
 <details>
@@ -13,15 +20,15 @@
 
 **分布式版本控制（DVCS，Distributed VCS）**　分布式版本控制允许多个仓库各自形成历史，再通过仓库间同步交换提交。常规完整克隆在本地保留历史，许多操作无需连接远端。
 
-[Pro Git · 1](https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control)　·　[Pro Git · 2](https://git-scm.com/docs/git-clone)
+[Pro Git · 1](https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control)　·　[Pro Git · 2](https://git-scm.com/docs/git-clone)　·　[独立练习](#try-c0708)
 
 **BitKeeper**　BitKeeper 是分布式版本控制工具，以变更集组织修改，支持克隆仓库并通过推拉交换变更。Linux 内核项目从 2002 年开始用它协调开发。
 
-[bitkeeper.org](https://www.bitkeeper.org/)　·　[Pro Git](https://git-scm.com/book/en/v2/Getting-Started-A-Short-History-of-Git)
+[bitkeeper.org](https://www.bitkeeper.org/)　·　[Pro Git](https://git-scm.com/book/en/v2/Getting-Started-A-Short-History-of-Git)　·　[独立练习](#try-c0709)
 
 **Linus Torvalds**　Linus Torvalds 是 Linux 的发起者。2005 年 Linux 内核社区与 BitKeeper 的合作发生变化，他发起 Git 开发，希望支撑大型项目快速、分布式的并行协作。
 
-[Pro Git](https://git-scm.com/book/en/v2/Getting-Started-A-Short-History-of-Git)　·　[GitHub Docs](https://docs.github.com/en/get-started/start-your-journey/what-is-github)
+[Pro Git](https://git-scm.com/book/en/v2/Getting-Started-A-Short-History-of-Git)　·　[GitHub Docs](https://docs.github.com/en/get-started/start-your-journey/what-is-github)　·　[独立练习](#try-c0710)
 
 </details>
 
@@ -93,6 +100,55 @@ printf 'BitKeeper local changeset pulled\n'
 ## 反向练习
 
 在脚本打印的 `reader` 里再编辑一次文件，加上编号。依次执行 `bk edit title.txt`、改文本、`bk delta -yid title.txt`、`bk commit -ythird`。进入 `library` 用 `bk changes -r+` 与 `cat title.txt` 检查，它仍应停在 second。最后在 `library` 显式执行 `bk pull ../reader`，核对说明与编号。若在 reader 中只做 delta 就去另一端拉取，先查是否已经产生可交换的变更集。
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-c0708"></a>
+
+### 分布式版本控制（DVCS，Distributed VCS）
+
+两份独立仓库断开后各自提交。把这时的历史画成图，重新同步时要做什么？
+
+<details>
+<summary>核对做法与结果</summary>
+
+两侧仍能生成本地提交，但彼此不可见。从共同祖先各画一条路径。重新连接先取得对方历史，再根据项目约定合并或整理未共享提交，核对双方业务意图。
+
+[回看讲解](#learn-c0708)
+
+</details>
+
+<a id="try-c0709"></a>
+
+### BitKeeper
+
+在 BitKeeper 练习中让 reader 再改一次，先只完成文件 delta，之后再提交变更集。
+
+<details>
+<summary>核对做法与结果</summary>
+
+分别检查 changes 的最新说明。文件修订和可交换的 ChangeSet 有不同边界。提交后在 library 显式 pull 对方，核对最新说明与编号。本题只使用隔离环境中的本地父子库。
+
+[回看讲解](#learn-c0709)
+
+</details>
+
+<a id="try-c0710"></a>
+
+### Linus Torvalds
+
+把 Linus Torvalds、Linux 内核、BitKeeper、Git 和 GitHub 放进一张因果图。
+
+<details>
+<summary>核对做法与结果</summary>
+
+联系 2002 年内核项目使用 BitKeeper 与 2005 年 Linux 社区需要新工具这两个时间点。Linus 发起 Git 开发，GitHub 是后来承载仓库与协作的平台。另举一个完全本机的 Git 操作作为区分证据。
+
+[回看讲解](#learn-c0710)
+
+</details>
 
 ---
 

@@ -6,6 +6,14 @@
 
 **实测**　CVS 1.12.13 与 Apache Subversion 1.14.3，两个独立工作副本通过本机仓库交换内容并核对历史
 
+<details>
+<summary>本章文件 · 2 份</summary>
+
+- [cvs.sh](cvs.sh)
+- [svn.sh](svn.sh)
+
+</details>
+
 <a id="learn-c0705"></a><a id="learn-c0706"></a>
 
 <details>
@@ -13,11 +21,11 @@
 
 **集中式版本控制（CVCS，Centralized VCS）**　团队共享一个权威版本库，各自在工作副本编辑，通过更新取得其他人的修改，通过提交把自己的更改写入中央历史。CVS 和 Subversion 是常见例子。
 
-[Pro Git](https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control)
+[Pro Git](https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control)　·　[独立练习](#try-c0705)
 
 **CVS（Concurrent Versions System）**　CVS 允许多名开发者分别检出工作副本、并行编辑，再通过更新合并仓库中的修改。它为文件分别维护修订号，可使用标签标出一组发布版本。
 
-[gnu.org](https://www.gnu.org/software/trans-coord/manual/cvs/html_node/index.html)
+[gnu.org](https://www.gnu.org/software/trans-coord/manual/cvs/html_node/index.html)　·　[独立练习](#try-c0706)
 
 </details>
 
@@ -74,7 +82,7 @@ printf 'CVS author -> repository -> reader OK\n'
 
 **Apache Subversion（SVN）**　SVN 使用集中式版本库，成功提交后整个版本库树形成一个新修订号。一次提交涉及多个文件时，这些改动作为一组被接受或拒绝。
 
-[svnbook.red-bean.com](https://svnbook.red-bean.com/en/1.8/svn.basic.in-action.html)
+[svnbook.red-bean.com](https://svnbook.red-bean.com/en/1.8/svn.basic.in-action.html)　·　[独立练习](#try-c0707)
 
 </details>
 
@@ -139,6 +147,55 @@ cat author/title.txt
 ```
 
 最终两个副本都应有版次和编号。`resolve --accept working` 表示你确认工作文件已正确处理，工具不会替你审核业务含义。若状态是未纳管的 `?`，先判断文件是否应该进入仓库。若是 `C`，检查冲突而非重复提交。
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-c0705"></a>
+
+### 集中式版本控制（CVCS，Centralized VCS）
+
+作者提交后校对窗口还显示旧标题，向中央仓库再查却已是新版。怎样判断哪一层滞后？
+
+<details>
+<summary>核对做法与结果</summary>
+
+比较校对工作文件、其基础修订和仓库最新修订。先保留本地差异再 update。若旧副本有未提交改动，更新可能需要合并，不能简单拿远端文件覆盖。
+
+[回看讲解](#learn-c0705)
+
+</details>
+
+<a id="try-c0706"></a>
+
+### CVS（Concurrent Versions System）
+
+在 CVS 的 reader 副本里比较 RELEASE_1 与最新文本，要求不把工作副本切到旧发行标签。
+
+<details>
+<summary>核对做法与结果</summary>
+
+用 cvs log 看标签与文件修订，`cvs -f update -p -r RELEASE_1 title.txt` 只输出旧文本。再查 status 和当前文件，工作副本仍是更新后的内容。
+
+[回看讲解](#learn-c0706)
+
+</details>
+
+<a id="try-c0707"></a>
+
+### Apache Subversion（SVN）
+
+让 SVN 两份副本同时改同一行。先提交作者改动，再在校对端提交，预测每一步状态。
+
+<details>
+<summary>核对做法与结果</summary>
+
+过期副本提交失败。更新时暂停冲突处理，人工合并版次与编号并检查差异，再 resolve、commit。最后另一副本 update 看到两个字段。用 svn log -v 检查新增的仓库修订。
+
+[回看讲解](#learn-c0707)
+
+</details>
 
 ---
 
